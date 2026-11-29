@@ -1,484 +1,831 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Markatooo | أفضل العروض والصفقات</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #fb7701;
-      --primary-dark: #e06500;
-      --bg: #f5f6f8;
-      --card-bg: #ffffff;
-      --text-main: #1a1a1a;
-      --text-muted: #6b7280;
-      --border: #e5e7eb;
-      --badge-bg: #fff1e6;
-      --badge-text: #d95300;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Markatooo | ماركاتو - عروض المتاجر والمنتجات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #072227;
+            --bg-card: #0c3138;
+            --accent-gold: #f59e0b;
+            --border-teal: rgba(45, 212, 191, 0.18);
+        }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top right, #0e3d46 0%, #072227 55%, #041518 100%);
+            background-attachment: fixed;
+            color: #f1f5f9;
+        }
 
-    body {
-      font-family: 'Cairo', sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.5;
-    }
+        .teal-panel {
+            background: rgba(12, 49, 56, 0.88);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-teal);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+        }
 
-    header {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-    }
+        .product-card {
+            background: rgba(12, 49, 56, 0.92);
+            border: 1px solid var(--border-teal);
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
 
-    .header-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-      justify-content: space-between;
-    }
+        .product-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(245, 158, 11, 0.55);
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+        }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 1.4rem;
-      font-weight: 800;
-      color: var(--primary);
-      text-decoration: none;
-    }
+        .ad-slot-box {
+            background: rgba(6, 29, 34, 0.82);
+            border: 1px dashed rgba(45, 212, 191, 0.28);
+            transition: opacity 0.35s ease, border-color 0.25s ease;
+        }
 
-    .brand span {
-      background: var(--primary);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-weight: 700;
-    }
+        .ad-slot-box:hover {
+            border-color: rgba(245, 158, 11, 0.45);
+        }
 
-    .search-box {
-      flex: 1;
-      min-width: 240px;
-      max-width: 520px;
-      position: relative;
-    }
+        .marquee-wrapper {
+            overflow: hidden;
+            white-space: nowrap;
+            position: relative;
+        }
 
-    .search-box input {
-      width: 100%;
-      padding: 10px 16px;
-      border: 2px solid var(--primary);
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.95rem;
-      outline: none;
-      background: #fff;
-    }
+        .marquee-track {
+            display: inline-flex;
+            gap: 2.5rem;
+            animation: marqueeScroll 24s linear infinite;
+        }
 
-    .search-box input:focus {
-      box-shadow: 0 0 0 3px rgba(251, 119, 1, 0.15);
-    }
+        .marquee-wrapper:hover .marquee-track {
+            animation-play-state: paused;
+        }
 
-    .categories-bar {
-      background: #ffffff;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .categories-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      scrollbar-width: none;
-    }
-
-    .categories-inner::-webkit-scrollbar { display: none; }
-
-    .cat-btn {
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      color: var(--text-main);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .cat-btn:hover { border-color: var(--primary); color: var(--primary); }
-
-    .cat-btn.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #ffffff;
-    }
-
-    main {
-      max-width: 1280px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-    }
-
-    .status-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      font-size: 0.9rem;
-      color: var(--text-muted);
-    }
-
-    .products-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    @media (max-width: 520px) {
-      .products-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-      }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(0,0,0,0.08);
-    }
-
-    .card-img-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      background: #f3f4f6;
-      overflow: hidden;
-    }
-
-    .card-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .badge {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: linear-gradient(135deg, #ff4d4f, #fb7701);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 6px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-
-    .card-body {
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .card-cat {
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .card-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 10px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      min-height: 2.8em;
-    }
-
-    .price-row {
-      margin-top: auto;
-      display: flex;
-      align-items: baseline;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .price-current {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
-    }
-
-    .price-old {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      text-decoration: line-through;
-    }
-
-    .discount-pill {
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: var(--badge-bg);
-      color: var(--badge-text);
-      padding: 1px 6px;
-      border-radius: 4px;
-    }
-
-    .deal-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--primary);
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 9px 12px;
-      border-radius: 8px;
-      transition: background 0.2s;
-    }
-
-    .deal-btn:hover { background: var(--primary-dark); }
-
-    .message-box {
-      text-align: center;
-      padding: 50px 20px;
-      background: #fff;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      border-top: 1px solid var(--border);
-      background: #fff;
-    }
-  </style>
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+    </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col">
 
-  <header>
-    <div class="header-inner">
-      <a href="#" class="brand">Markatooo <span>عروض مختارة</span></a>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="ابحث عن منتج أو قسم..." />
-      </div>
-    </div>
-  </header>
-
-  <nav class="categories-bar">
-    <div class="categories-inner" id="categoriesContainer">
-      <button class="cat-btn active" data-cat="all">الكل</button>
-    </div>
-  </nav>
-
-  <main>
-    <div class="status-bar">
-      <span id="resultsCount">جاري تحميل المنتجات...</span>
-    </div>
-    <div id="productsContainer" class="products-grid"></div>
-  </main>
-
-  <footer>
-    جميع العروض والأسعار يتم تحديثها دورياً من المتاجر الرسمية الشريكة.
-  </footer>
-
-  <script>
-    const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRFjwmy7WHdStIbjH0mYHn8c7yu78T5rlkQVIaeQaxQS3ixZW9mRBivc0w8xpyc0Juok-GHS9Qd7oKD/pub?gid=0&single=true&output=csv";
-
-    let allProducts = [];
-    let activeCategory = "all";
-
-    function parseCSV(text) {
-      const rows = [];
-      let row = [];
-      let cell = "";
-      let inQuotes = false;
-
-      for (let i = 0; i < text.length; i++) {
-        const char = text[i];
-        const nextChar = text[i + 1];
-
-        if (char === '"') {
-          if (inQuotes && nextChar === '"') {
-            cell += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if (char === ',' && !inQuotes) {
-          row.push(cell.trim());
-          cell = "";
-        } else if ((char === '\r' || char === '\n') && !inQuotes) {
-          if (char === '\r' && nextChar === '\n') i++;
-          row.push(cell.trim());
-          if (row.some(col => col !== "")) rows.push(row);
-          row = [];
-          cell = "";
-        } else {
-          cell += char;
-        }
-      }
-      if (cell.length > 0 || row.length > 0) {
-        row.push(cell.trim());
-        if (row.some(col => col !== "")) rows.push(row);
-      }
-
-      if (rows.length < 2) return [];
-      const headers = rows[0].map(h => h.toLowerCase().trim());
-
-      return rows.slice(1).map(r => {
-        const item = {};
-        headers.forEach((h, idx) => {
-          item[h] = r[idx] || "";
-        });
-        return item;
-      });
-    }
-
-    function calcDiscount(price, oldPrice) {
-      const p = parseFloat(String(price).replace(/[^0-9.]/g, ""));
-      const op = parseFloat(String(oldPrice).replace(/[^0-9.]/g, ""));
-      if (!isNaN(p) && !isNaN(op) && op > p) {
-        return Math.round(((op - p) / op) * 100);
-      }
-      return 0;
-    }
-
-    function renderCategories(products) {
-      const container = document.getElementById("categoriesContainer");
-      const cats = [...new Set(products.map(p => p.category).filter(Boolean))];
-      container.innerHTML = `<button class="cat-btn active" data-cat="all">الكل (${products.length})</button>`;
-
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.className = "cat-btn";
-        btn.dataset.cat = cat;
-        btn.textContent = cat;
-        container.appendChild(btn);
-      });
-
-      container.querySelectorAll(".cat-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          container.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          activeCategory = btn.dataset.cat;
-          filterAndRender();
-        });
-      });
-    }
-
-    function renderProducts(list) {
-      const container = document.getElementById("productsContainer");
-      const countEl = document.getElementById("resultsCount");
-      countEl.textContent = `عدد العروض المعروضة: ${list.length}`;
-
-      if (list.length === 0) {
-        container.innerHTML = `<div class="message-box" style="grid-column: 1/-1;">لا توجد منتجات مطابقة لبحثك حالياً.</div>`;
-        return;
-      }
-
-      container.innerHTML = list.map(item => {
-        const discount = calcDiscount(item.price, item.old_price);
-        const fallbackImg = "https://via.placeholder.com/400x400?text=No+Image";
-        const imgUrl = item.image || fallbackImg;
-        const linkUrl = item.link || "#";
-
-        return `
-          <article class="card">
-            <div class="card-img-wrap">
-              ${item.badge ? `<span class="badge">${item.badge}</span>` : ""}
-              <img src="${imgUrl}" alt="${item.title || "منتج"}" loading="lazy" onerror="this.src='${fallbackImg}'" />
+    <!-- الشريط المتحرك العلوي -->
+    <div class="bg-[#04181c] border-b border-teal-500/25 py-2 px-3 text-xs text-teal-100">
+        <div class="max-w-7xl mx-auto marquee-wrapper">
+            <div class="marquee-track font-semibold">
+                <span>🔥 مرحباً بك في Markatooo — تواصل مباشر مع التجار عبر واتساب بدون عمولات مخفية</span>
+                <span>⚡ أقوى العروض والخصومات اليومية من المتاجر وعروض الأفلييت</span>
+                <span>🏪 هل تملك متجراً؟ سجّل بياناتك الآن وابدأ عرض منتجاتك للعملاء</span>
+                <span>🔥 مرحباً بك في Markatooo — تواصل مباشر مع التجار عبر واتساب بدون عمولات مخفية</span>
+                <span>⚡ أقوى العروض والخصومات اليومية من المتاجر وعروض الأفلييت</span>
+                <span>🏪 هل تملك متجراً؟ سجّل بياناتك الآن وابدأ عرض منتجاتك للعملاء</span>
             </div>
-            <div class="card-body">
-              ${item.category ? `<div class="card-cat">${item.category}</div>` : ""}
-              <h2 class="card-title">${item.title || "منتج بدون عنوان"}</h2>
-              <div class="price-row">
-                ${item.price ? `<span class="price-current">${item.price}</span>` : ""}
-                ${item.old_price ? `<span class="price-old">${item.old_price}</span>` : ""}
-                ${discount > 0 ? `<span class="discount-pill">وفر ${discount}%</span>` : ""}
-              </div>
-              <a href="${linkUrl}" target="_blank" rel="noopener noreferrer" class="deal-btn">
-                اذهب للعرض
-              </a>
+        </div>
+    </div>
+
+    <!-- شريط التنقل -->
+    <nav class="sticky top-0 z-30 bg-[#061e23]/90 backdrop-blur-md border-b border-teal-500/20">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center font-extrabold text-lg shadow">
+                    M
+                </div>
+                <div>
+                    <h1 class="text-xl font-extrabold text-amber-400 leading-tight">Markatooo</h1>
+                    <p class="text-[11px] text-teal-200/75">سوق العروض والمتاجر المباشرة</p>
+                </div>
             </div>
-          </article>
-        `;
-      }).join("");
-    }
 
-    function filterAndRender() {
-      const query = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = allProducts.filter(p => {
-        const matchCat = activeCategory === "all" || p.category === activeCategory;
-        const matchQuery = !query ||
-          (p.title && p.title.toLowerCase().includes(query)) ||
-          (p.category && p.category.toLowerCase().includes(query));
-        return matchCat && matchQuery;
-      });
-      renderProducts(filtered);
-    }
+            <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="openMerchantModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>سجّل متجرك كتاجر</span>
+                </button>
 
-    async function initStore() {
-      const container = document.getElementById("productsContainer");
-      try {
-        const response = await fetch(SHEET_CSV_URL);
-        if (!response.ok) throw new Error("فشل الاتصال بملف البيانات");
-        const csvText = await response.text();
-        allProducts = parseCSV(csvText).filter(p => p.title || p.image);
+                <button onclick="openSubscriberModal()" class="bg-teal-900/80 hover:bg-teal-800 text-teal-100 border border-teal-500/30 font-semibold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <i class="fa-solid fa-user-check"></i>
+                    <span id="navUserLabel">نافذة التسجيل</span>
+                </button>
+            </div>
+        </div>
+    </nav>
 
-        if (allProducts.length === 0) {
-          document.getElementById("resultsCount").textContent = "0 منتجات";
-          container.innerHTML = `<div class="message-box" style="grid-column: 1/-1;">الشيت متصل بنجاح، لكن لا توجد منتجات مضافة بعد في الصفوف تحت العناوين.</div>`;
-          return;
+    <!-- الفلاتر وأشرطة المتاجر والأقسام -->
+    <header class="max-w-7xl mx-auto w-full px-4 pt-5 space-y-3">
+        <div class="teal-panel rounded-2xl p-3.5 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+            <div class="relative flex-1">
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-teal-300/70 text-sm"></i>
+                <input id="searchInput" type="text" oninput="applyFilters()" placeholder="ابحث عن منتج، متجر، أو منطقة..."
+                    class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl pr-10 pl-3.5 py-2 text-sm text-white outline-none">
+            </div>
+
+            <div class="flex flex-wrap gap-2 items-center">
+                <div class="flex items-center gap-1.5 bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs sm:text-sm">
+                    <span class="text-teal-200/80">الدولة:</span>
+                    <select id="countryFilter" onchange="applyFilters()" class="bg-transparent text-amber-300 font-bold outline-none">
+                        <option value="" class="bg-[#072227]">الكل</option>
+                        <option value="مصر" selected class="bg-[#072227]">مصر</option>
+                        <option value="السعودية" class="bg-[#072227]">السعودية</option>
+                        <option value="الإمارات" class="bg-[#072227]">الإمارات</option>
+                    </select>
+                </div>
+
+                <select id="sortFilter" onchange="applyFilters()" class="bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-teal-100 outline-none">
+                    <option value="default" class="bg-[#072227]">الترتيب الافتراضي</option>
+                    <option value="low-high" class="bg-[#072227]">السعر: الأقل للأعلى</option>
+                    <option value="high-low" class="bg-[#072227]">السعر: الأعلى للأقل</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- شريط المتاجر -->
+        <div class="teal-panel rounded-2xl p-3 flex items-center gap-2 overflow-x-auto">
+            <span class="text-xs font-bold text-teal-200/80 shrink-0 ml-1">المتاجر:</span>
+            <div id="storesBar" class="flex items-center gap-2">
+                <button data-store="" onclick="selectStore('')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shrink-0">كل المتاجر</button>
+            </div>
+        </div>
+
+        <!-- شريط الأقسام -->
+        <div class="teal-panel rounded-2xl p-3 flex items-center gap-2 overflow-x-auto">
+            <span class="text-xs font-bold text-teal-200/80 shrink-0 ml-1">الأقسام:</span>
+            <div id="categoriesBar" class="flex items-center gap-2">
+                <button data-cat="" onclick="selectCategory('')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-400 text-slate-950 shrink-0">كل الأقسام</button>
+            </div>
+        </div>
+
+        <!-- مساحة إعلانية علوية متغيرة ومريحة -->
+        <div id="topAdSlot" class="ad-slot-box rounded-2xl p-3 min-h-[76px] flex items-center justify-center"></div>
+    </header>
+
+    <!-- العروض -->
+    <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow">
+        <div class="flex items-center justify-between mb-4">
+            <h2 id="sectionHeading" class="text-lg sm:text-xl font-extrabold text-amber-400">العروض</h2>
+            <span id="productsCount" class="text-xs text-teal-200/80 bg-teal-950/80 border border-teal-500/20 px-3 py-1 rounded-full">0 منتج متاح</span>
+        </div>
+
+        <div id="loadingBox" class="teal-panel rounded-2xl py-16 text-center">
+            <div class="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
+            <p class="text-sm text-teal-100/80">جاري تحميل المنتجات والعروض...</p>
+        </div>
+
+        <div id="errorBox" class="hidden teal-panel rounded-2xl py-12 px-4 text-center border-red-400/30">
+            <i class="fa-solid fa-circle-exclamation text-3xl text-red-400 mb-2"></i>
+            <p id="errorText" class="text-sm text-red-200 mb-3">تعذر تحميل المنتجات حالياً.</p>
+            <button onclick="loadProducts()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl">إعادة المحاولة</button>
+        </div>
+
+        <div id="emptyBox" class="hidden teal-panel rounded-2xl py-14 px-4 text-center">
+            <i class="fa-solid fa-box-open text-4xl text-teal-400/50 mb-2"></i>
+            <p class="text-sm text-teal-100/80">لا توجد منتجات مطابقة للفلتر الحالي.</p>
+        </div>
+
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+        <!-- مساحة إعلانية سفلية متغيرة قبل الفوتر -->
+        <div id="bottomAdSlot" class="ad-slot-box rounded-2xl p-3 mt-8 min-h-[76px] flex items-center justify-center"></div>
+    </main>
+
+    <!-- فوتر -->
+    <footer class="bg-[#04181c] border-t border-teal-500/20 py-5 text-center text-xs text-teal-200/65">
+        <p>© 2026 Markatooo — جميع الحقوق محفوظة</p>
+    </footer>
+
+    <!-- نافذة تسجيل المشترين -->
+    <div id="subscriberModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="teal-panel w-full max-w-md rounded-2xl p-6 relative">
+            <button onclick="closeSubscriberModal()" class="absolute top-4 left-4 text-teal-200/70 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-lg font-extrabold text-amber-400 mb-1">تسجيل بيانات المشتري / الزائر</h3>
+            <p class="text-xs text-teal-200/75 mb-4">سجّل بياناتك ليصلك جديد العروض بسهولة</p>
+
+            <form id="subscriberForm" onsubmit="submitSubscriber(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs text-teal-100 mb-1">الاسم</label>
+                    <input id="subName" type="text" required placeholder="اكتب اسمك"
+                        class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-teal-100 mb-1">رقم الهاتف</label>
+                    <input id="subPhone" type="tel" required placeholder="01012345678"
+                        class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-teal-100 mb-1">البريد الإلكتروني (اختياري)</label>
+                    <input id="subEmail" type="email" placeholder="name@example.com"
+                        class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs text-teal-100 mb-1">الدولة</label>
+                    <select id="subCountry" class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
+                        <option value="مصر">مصر</option>
+                        <option value="السعودية">السعودية</option>
+                        <option value="الإمارات">الإمارات</option>
+                        <option value="الكويت">الكويت</option>
+                        <option value="قطر">قطر</option>
+                    </select>
+                </div>
+                <button id="subSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">
+                    حفظ البيانات
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة تسجيل التاجر -->
+    <div id="merchantModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="teal-panel w-full max-w-lg rounded-2xl p-6 relative max-h-[90vh] overflow-y-auto">
+            <button onclick="closeMerchantModal()" class="absolute top-4 left-4 text-teal-200/70 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-lg font-extrabold text-amber-400 mb-1">سجّل متجرك كتاجر</h3>
+            <p class="text-xs text-teal-200/75 mb-4">أدخل بيانات متجرك وسيتم تسجيلها في ورقة التجار مباشرة</p>
+
+            <form id="merchantForm" onsubmit="submitMerchant(event)" class="space-y-3">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">اسم التاجر</label>
+                        <input id="merchName" type="text" required placeholder="اسم التاجر"
+                            class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">اسم المتجر</label>
+                        <input id="merchStore" type="text" required placeholder="اسم المتجر"
+                            class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">الدولة</label>
+                        <select id="merchCountry" class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                            <option value="مصر">مصر</option>
+                            <option value="السعودية">السعودية</option>
+                            <option value="الإمارات">الإمارات</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">المنطقة</label>
+                        <input id="merchArea" type="text" required placeholder="مثال: الشروق - القاهرة"
+                            class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">الواتساب</label>
+                        <input id="merchWhatsapp" type="tel" required placeholder="01012345678"
+                            class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">البريد الإلكتروني</label>
+                        <input id="merchEmail" type="email" placeholder="store@example.com"
+                            class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-teal-100 mb-1">القسم</label>
+                    <input id="merchCategory" type="text" required placeholder="مثال: الإلكترونيات / المنزل والحديقة"
+                        class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs text-teal-100 mb-1">ملاحظات (اختياري)</label>
+                    <textarea id="merchNotes" rows="2" placeholder="أي تفاصيل إضافية..."
+                        class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none"></textarea>
+                </div>
+
+                <button id="merchSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">
+                    إرسال طلب التاجر
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- نافذة التقييم -->
+    <div id="reviewModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="teal-panel w-full max-w-md rounded-2xl p-6 relative">
+            <button onclick="closeReviewModal()" class="absolute top-4 left-4 text-teal-200/70 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-lg font-extrabold text-amber-400 mb-1">تقييم المنتج / المتجر</h3>
+            <p id="revTargetLabel" class="text-xs text-teal-200/80 mb-4"></p>
+
+            <form id="reviewForm" onsubmit="submitReview(event)" class="space-y-3">
+                <input id="revStore" type="hidden">
+                <input id="revProdId" type="hidden">
+                <input id="revProdTitle" type="hidden">
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">تقييم التاجر</label>
+                        <select id="revSellerRating" class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                            <option value="5">5 - ممتاز</option>
+                            <option value="4">4 - جيد جداً</option>
+                            <option value="3">3 - متوسط</option>
+                            <option value="2">2 - مقبول</option>
+                            <option value="1">1 - ضعيف</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">تقييم المنتج</label>
+                        <select id="revProductRating" class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                            <option value="5">5 - ممتاز</option>
+                            <option value="4">4 - جيد جداً</option>
+                            <option value="3">3 - متوسط</option>
+                            <option value="2">2 - مقبول</option>
+                            <option value="1">1 - ضعيف</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">رقم المقيّم</label>
+                        <input id="revPhone" type="tel" required placeholder="01012345678"
+                            class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs text-teal-100 mb-1">حالة المشتري</label>
+                        <select id="revBuyerStatus" class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
+                            <option value="مشتري مؤكد">مشتري مؤكد</option>
+                            <option value="زائر">زائر</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs text-teal-100 mb-1">التعليق</label>
+                    <textarea id="revComment" rows="2" placeholder="اكتب تعليقك..."
+                        class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none"></textarea>
+                </div>
+
+                <button id="revSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">
+                    إرسال التقييم
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxhbBc1IxTF5-94-eYMpsbiRnSH8D67fNf1zY4LACzWPrrev311Ij_lv0BwQGlJ3emy/exec";
+
+        /* =========================================================
+           إعدادات الإعلانات المتغيرة (AdSense / شبكات إعلانية / عروض)
+           - ضع كود HTML/JS لأي إعلان في html: "..."
+           - أو ضع عرضاً ترويجياً متغيراً لحين تفعيل شبكة الإعلانات
+           ========================================================= */
+        const ADS_CONFIG = {
+            enabled: true,
+            rotateEverySeconds: 12,
+            bannerAds: [
+                {
+                    html: `
+                        <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 px-3 py-1.5 text-xs">
+                            <div class="flex items-center gap-2 text-teal-100">
+                                <span class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-md font-bold text-[10px]">إعلان متغير #1</span>
+                                <span>مساحة إعلانية أفقية جاهزة لـ Google AdSense أو عروض المتاجر المميزة</span>
+                            </div>
+                            <button onclick="openMerchantModal()" class="text-amber-400 hover:text-amber-300 font-bold underline shrink-0">أعلن هنا</button>
+                        </div>
+                    `
+                },
+                {
+                    html: `
+                        <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 px-3 py-1.5 text-xs">
+                            <div class="flex items-center gap-2 text-teal-100">
+                                <span class="bg-teal-400/20 text-teal-200 border border-teal-400/30 px-2 py-0.5 rounded-md font-bold text-[10px]">إعلان متغير #2</span>
+                                <span>تبدّل تلقائي هادئ للإعلانات لزيادة الظهور دون إزعاج الزائر أثناء التصفح</span>
+                            </div>
+                            <a href="#topAdSlot" class="text-teal-300 hover:text-teal-200 font-bold shrink-0">عروض اليوم</a>
+                        </div>
+                    `
+                }
+            ],
+            cardAds: [
+                {
+                    badge: "إعلان راعي",
+                    title: "اعرض منتجاتك أمام المتسوقين مباشرة",
+                    subtitle: "تواصل فوري عبر واتساب بدون عمولات معقدة",
+                    ctaText: "سجّل متجرك الآن",
+                    action: "merchant"
+                },
+                {
+                    badge: "مساحة إعلانية",
+                    title: "مكان مخصص لإعلانات الشبكات أو العروض الخاصة",
+                    subtitle: "يندمج بهدوء وسط المنتجات بنفس طابع المنصة",
+                    ctaText: "تصفح العروض",
+                    action: "top"
+                }
+            ]
+        };
+
+        let productsData = [];
+        let selectedStore = "";
+        let selectedCategory = "";
+        let currentAdIndex = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            syncUserLabel();
+            renderRotatingAds();
+            if (ADS_CONFIG.enabled && ADS_CONFIG.bannerAds.length > 1) {
+                setInterval(() => {
+                    currentAdIndex = (currentAdIndex + 1) % ADS_CONFIG.bannerAds.length;
+                    renderRotatingAds();
+                    if (productsData.length) {
+                        applyFilters();
+                    }
+                }, (ADS_CONFIG.rotateEverySeconds || 12) * 1000);
+            }
+            loadProducts();
+        });
+
+        function renderRotatingAds() {
+            const topSlot = document.getElementById("topAdSlot");
+            const bottomSlot = document.getElementById("bottomAdSlot");
+
+            if (!ADS_CONFIG.enabled || !ADS_CONFIG.bannerAds.length) {
+                topSlot.classList.add("hidden");
+                bottomSlot.classList.add("hidden");
+                return;
+            }
+
+            topSlot.classList.remove("hidden");
+            bottomSlot.classList.remove("hidden");
+
+            const primaryAd = ADS_CONFIG.bannerAds[currentAdIndex % ADS_CONFIG.bannerAds.length];
+            const secondaryAd = ADS_CONFIG.bannerAds[(currentAdIndex + 1) % ADS_CONFIG.bannerAds.length];
+
+            topSlot.innerHTML = primaryAd.html;
+            bottomSlot.innerHTML = secondaryAd.html;
         }
 
-        renderCategories(allProducts);
-        renderProducts(allProducts);
-      } catch (err) {
-        document.getElementById("resultsCount").textContent = "تعذر التحميل";
-        container.innerHTML = `<div class="message-box" style="grid-column: 1/-1;">حصل خطأ أثناء قراءة Google Sheets. تأكد من اتصالك بالإنترنت وأن الشيت منشور بصيغة CSV.</div>`;
-        console.error(err);
-      }
-    }
+        function buildInlineAdCard() {
+            const ad = ADS_CONFIG.cardAds[currentAdIndex % ADS_CONFIG.cardAds.length];
+            const card = document.createElement("div");
+            card.className = "ad-slot-box rounded-2xl p-4 flex flex-col justify-between min-h-[260px]";
+            card.innerHTML = `
+                <div>
+                    <div class="flex items-center justify-between text-[11px] mb-3">
+                        <span class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2.5 py-0.5 rounded-lg font-bold">${escapeHtml(ad.badge)}</span>
+                        <span class="text-teal-200/50">Ad</span>
+                    </div>
+                    <h3 class="text-sm font-extrabold text-amber-300 mb-2">${escapeHtml(ad.title)}</h3>
+                    <p class="text-xs text-teal-100/75 leading-relaxed">${escapeHtml(ad.subtitle)}</p>
+                </div>
+                <button onclick="${ad.action === "merchant" ? "openMerchantModal()" : "window.scrollTo({ top: 0, behavior: 'smooth' })"}"
+                    class="mt-4 w-full bg-teal-900/80 hover:bg-teal-800 text-amber-300 border border-teal-500/30 font-bold text-xs py-2 rounded-xl transition">
+                    ${escapeHtml(ad.ctaText)}
+                </button>
+            `;
+            return card;
+        }
 
-    document.getElementById("searchInput").addEventListener("input", filterAndRender);
-    initStore();
-  </script>
+        function syncUserLabel() {
+            const raw = localStorage.getItem("markatooo_sub");
+            if (raw) {
+                try {
+                    const u = JSON.parse(raw);
+                    if (u.name) {
+                        document.getElementById("navUserLabel").textContent = u.name;
+                    }
+                } catch (_) {}
+            }
+        }
+
+        async function postToSheet(payloadObj) {
+            const params = new URLSearchParams();
+            Object.keys(payloadObj).forEach(key => {
+                params.append(key, payloadObj[key] ?? "");
+            });
+
+            const res = await fetch(WEB_APP_URL, {
+                method: "POST",
+                body: params
+            });
+            const text = await res.text();
+            try {
+                return JSON.parse(text);
+            } catch (_) {
+                return { ok: res.ok, raw: text };
+            }
+        }
+
+        async function loadProducts() {
+            const loadingBox = document.getElementById("loadingBox");
+            const errorBox = document.getElementById("errorBox");
+            const errorText = document.getElementById("errorText");
+            const grid = document.getElementById("productsGrid");
+
+            loadingBox.classList.remove("hidden");
+            errorBox.classList.add("hidden");
+            grid.innerHTML = "";
+
+            try {
+                const res = await fetch(`${WEB_APP_URL}?action=products&t=${Date.now()}`);
+                const data = await res.json();
+
+                if (!data.ok) {
+                    throw new Error(data.error || "فشل قراءة المنتجات من الشيت");
+                }
+
+                productsData = Array.isArray(data.products) ? data.products : [];
+                buildStoresAndCategories(productsData);
+                applyFilters();
+            } catch (err) {
+                errorText.textContent = "حدث خطأ أثناء تحميل المنتجات: " + (err.message || "يرجى المحاولة مرة أخرى");
+                errorBox.classList.remove("hidden");
+                document.getElementById("productsCount").textContent = "0 منتج متاح";
+            } finally {
+                loadingBox.classList.add("hidden");
+            }
+        }
+
+        function buildStoresAndCategories(items) {
+            const stores = [...new Set(items.map(i => String(i.store || "").trim()).filter(Boolean))];
+            const cats = [...new Set(items.map(i => String(i.category || "").trim()).filter(Boolean))];
+
+            const storesBar = document.getElementById("storesBar");
+            storesBar.innerHTML = `<button data-store="" onclick="selectStore('')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${selectedStore === "" ? "bg-amber-500 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">كل المتاجر</button>`;
+            stores.forEach(st => {
+                const active = selectedStore === st;
+                storesBar.innerHTML += `<button data-store="${escapeAttr(st)}" onclick="selectStore('${escapeJs(st)}')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-amber-500 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">${escapeHtml(st)}</button>`;
+            });
+
+            const catsBar = document.getElementById("categoriesBar");
+            catsBar.innerHTML = `<button data-cat="" onclick="selectCategory('')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${selectedCategory === "" ? "bg-teal-400 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">كل الأقسام</button>`;
+            cats.forEach(c => {
+                const active = selectedCategory === c;
+                catsBar.innerHTML += `<button data-cat="${escapeAttr(c)}" onclick="selectCategory('${escapeJs(c)}')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-teal-400 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">${escapeHtml(c)}</button>`;
+            });
+        }
+
+        function selectStore(store) {
+            selectedStore = store;
+            buildStoresAndCategories(productsData);
+            applyFilters();
+        }
+
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            buildStoresAndCategories(productsData);
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const q = document.getElementById("searchInput").value.trim().toLowerCase();
+            const country = document.getElementById("countryFilter").value;
+            const sort = document.getElementById("sortFilter").value;
+
+            let list = [...productsData];
+
+            if (country) {
+                list = list.filter(p => String(p.country || "").trim() === country);
+            }
+            if (selectedStore) {
+                list = list.filter(p => String(p.store || "").trim() === selectedStore);
+            }
+            if (selectedCategory) {
+                list = list.filter(p => String(p.category || "").trim() === selectedCategory);
+            }
+            if (q) {
+                list = list.filter(p =>
+                    String(p.title || "").toLowerCase().includes(q) ||
+                    String(p.store || "").toLowerCase().includes(q) ||
+                    String(p.area || "").toLowerCase().includes(q) ||
+                    String(p.category || "").toLowerCase().includes(q)
+                );
+            }
+
+            if (sort === "low-high") {
+                list.sort((a, b) => Number(a.price || 0) - Number(b.price || 0));
+            } else if (sort === "high-low") {
+                list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
+            }
+
+            document.getElementById("sectionHeading").textContent = country ? `العروض - (${country})` : "العروض";
+            document.getElementById("productsCount").textContent = `${list.length} منتج متاح`;
+            renderCards(list);
+        }
+
+        function renderCards(items) {
+            const grid = document.getElementById("productsGrid");
+            const emptyBox = document.getElementById("emptyBox");
+            grid.innerHTML = "";
+
+            if (!items.length) {
+                emptyBox.classList.remove("hidden");
+                return;
+            }
+            emptyBox.classList.add("hidden");
+
+            const fallbackImg = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80";
+
+            items.forEach((p, index) => {
+                const img = p.image && String(p.image).startsWith("http") ? p.image : fallbackImg;
+                const price = p.price ? `${escapeHtml(p.price)} ${escapeHtml(p.currency || "ج.م")}` : "";
+                const oldPrice = p.old_price && Number(p.old_price) > Number(p.price)
+                    ? `<span class="text-xs text-teal-200/50 line-through">${escapeHtml(p.old_price)} ${escapeHtml(p.currency || "ج.م")}</span>`
+                    : "";
+
+                const cleanPhone = String(p.whatsapp || "").replace(/[^\d]/g, "");
+                const waUrl = cleanPhone
+                    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`مرحباً ${p.store || ""}، أستفسر عن: ${p.title || ""}`)}`
+                    : "";
+
+                const card = document.createElement("div");
+                card.className = "product-card rounded-2xl overflow-hidden flex flex-col";
+                card.innerHTML = `
+                    <div class="relative h-52 bg-[#051b1f] overflow-hidden">
+                        <img src="${escapeAttr(img)}" alt="${escapeAttr(p.title || "")}" class="w-full h-full object-cover" onerror="this.src='${fallbackImg}'">
+                        ${p.badge ? `<span class="absolute top-2.5 right-2.5 bg-amber-500 text-slate-950 font-extrabold text-[11px] px-2.5 py-1 rounded-lg">${escapeHtml(p.badge)}</span>` : ""}
+                        ${p.country ? `<span class="absolute bottom-2.5 right-2.5 bg-black/70 text-teal-100 text-[11px] px-2.5 py-0.5 rounded-md">${escapeHtml(p.country)}</span>` : ""}
+                    </div>
+
+                    <div class="p-4 flex flex-col flex-grow">
+                        <div class="flex items-center justify-between text-xs text-teal-300/85 mb-1.5">
+                            <span class="font-bold truncate">${escapeHtml(p.store || "متجر")}</span>
+                            <span class="text-[11px] text-teal-200/65 truncate">${escapeHtml(p.area || "")}</span>
+                        </div>
+
+                        <h3 class="text-sm font-bold text-white line-clamp-2 mb-3 min-h-[40px]">${escapeHtml(p.title || "منتج")}</h3>
+
+                        <div class="flex items-baseline gap-2 mb-3">
+                            <span class="text-base font-extrabold text-amber-400">${price}</span>
+                            ${oldPrice}
+                        </div>
+
+                        <div class="mt-auto space-y-2 pt-2 border-t border-teal-500/15">
+                            ${p.link ? `
+                                <a href="${escapeAttr(p.link)}" target="_blank" rel="noopener" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                    <span>فتح العرض</span>
+                                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                                </a>
+                            ` : waUrl ? `
+                                <a href="${escapeAttr(waUrl)}" target="_blank" rel="noopener" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                                    <span>تواصل واتساب</span>
+                                </a>
+                            ` : ""}
+
+                            <button onclick="openReviewModal('${escapeJs(p.store || "")}', '${escapeJs(p.id || "")}', '${escapeJs(p.title || "")}')" class="w-full bg-[#061d22] hover:bg-teal-900/70 text-teal-100 border border-teal-500/20 text-xs py-1.5 rounded-xl transition">
+                                تقييم المنتج / المتجر
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+
+                if (ADS_CONFIG.enabled && ADS_CONFIG.cardAds.length && (index + 1) % 4 === 0) {
+                    grid.appendChild(buildInlineAdCard());
+                }
+            });
+        }
+
+        function openSubscriberModal() {
+            document.getElementById("subscriberModal").classList.remove("hidden");
+        }
+        function closeSubscriberModal() {
+            document.getElementById("subscriberModal").classList.add("hidden");
+        }
+
+        async function submitSubscriber(e) {
+            e.preventDefault();
+            const btn = document.getElementById("subSubmitBtn");
+            btn.disabled = true;
+            btn.textContent = "جاري الحفظ...";
+
+            const payload = {
+                type: "subscriber",
+                "الاسم": document.getElementById("subName").value.trim(),
+                "رقم_الهاتف": document.getElementById("subPhone").value.trim(),
+                "البريد_الإلكتروني": document.getElementById("subEmail").value.trim(),
+                "الدولة": document.getElementById("subCountry").value
+            };
+
+            try {
+                const res = await postToSheet(payload);
+                if (res && res.ok === false) throw new Error(res.error || "تعذر الحفظ");
+                localStorage.setItem("markatooo_sub", JSON.stringify({ name: payload["الاسم"], phone: payload["رقم_الهاتف"] }));
+                syncUserLabel();
+                alert(res.message || "تم تسجيل بياناتك في ورقة المشترين بنجاح");
+                closeSubscriberModal();
+                document.getElementById("subscriberForm").reset();
+            } catch (err) {
+                alert("حدث خطأ أثناء الإرسال: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "حفظ البيانات";
+            }
+        }
+
+        function openMerchantModal() {
+            document.getElementById("merchantModal").classList.remove("hidden");
+        }
+        function closeMerchantModal() {
+            document.getElementById("merchantModal").classList.add("hidden");
+        }
+
+        async function submitMerchant(e) {
+            e.preventDefault();
+            const btn = document.getElementById("merchSubmitBtn");
+            btn.disabled = true;
+            btn.textContent = "جاري الإرسال...";
+
+            const payload = {
+                type: "merchant",
+                "اسم_التاجر": document.getElementById("merchName").value.trim(),
+                "اسم_المتجر": document.getElementById("merchStore").value.trim(),
+                "الدولة": document.getElementById("merchCountry").value,
+                "المنطقة": document.getElementById("merchArea").value.trim(),
+                "الواتساب": document.getElementById("merchWhatsapp").value.trim(),
+                "البريد_الإلكتروني": document.getElementById("merchEmail").value.trim(),
+                "القسم": document.getElementById("merchCategory").value.trim(),
+                "الحالة": "قيد المراجعة",
+                "ملاحظات": document.getElementById("merchNotes").value.trim()
+            };
+
+            try {
+                const res = await postToSheet(payload);
+                if (res && res.ok === false) throw new Error(res.error || "تعذر تسجيل التاجر");
+                alert(res.message || "تم تسجيل بياناتك في ورقة التجار بنجاح");
+                closeMerchantModal();
+                document.getElementById("merchantForm").reset();
+            } catch (err) {
+                alert("حدث خطأ أثناء الإرسال: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "إرسال طلب التاجر";
+            }
+        }
+
+        function openReviewModal(store, prodId, prodTitle) {
+            document.getElementById("revStore").value = store;
+            document.getElementById("revProdId").value = prodId;
+            document.getElementById("revProdTitle").value = prodTitle;
+            document.getElementById("revTargetLabel").textContent = `${prodTitle} — ${store}`;
+            document.getElementById("reviewModal").classList.remove("hidden");
+        }
+        function closeReviewModal() {
+            document.getElementById("reviewModal").classList.add("hidden");
+        }
+
+        async function submitReview(e) {
+            e.preventDefault();
+            const btn = document.getElementById("revSubmitBtn");
+            btn.disabled = true;
+            btn.textContent = "جاري الإرسال...";
+
+            const payload = {
+                type: "review",
+                "المتجر": document.getElementById("revStore").value,
+                "رقم_المنتج": document.getElementById("revProdId").value,
+                "اسم_المنتج": document.getElementById("revProdTitle").value,
+                "رقم_المقيّم": document.getElementById("revPhone").value.trim(),
+                "حالة_المشتري": document.getElementById("revBuyerStatus").value,
+                "تقييم_التاجر": document.getElementById("revSellerRating").value,
+                "تقييم_المنتج": document.getElementById("revProductRating").value,
+                "التعليق": document.getElementById("revComment").value.trim()
+            };
+
+            try {
+                const res = await postToSheet(payload);
+                if (res && res.ok === false) throw new Error(res.error || "تعذر حفظ التقييم");
+                alert(res.message || "تم حفظ تقييمك في ورقة التقييمات بنجاح");
+                closeReviewModal();
+                document.getElementById("reviewForm").reset();
+            } catch (err) {
+                alert("حدث خطأ أثناء الإرسال: " + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "إرسال التقييم";
+            }
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+        function escapeAttr(str) {
+            return escapeHtml(str).replace(/'/g, "&#39;");
+        }
+        function escapeJs(str) {
+            return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        }
+    </script>
 </body>
 </html>
