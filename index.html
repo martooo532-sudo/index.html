@@ -367,8 +367,8 @@
                     <div>
                         <label class="block text-xs text-teal-100 mb-1">Did you buy it?</label>
                         <select id="revBuyerStatus" class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                            <option value="مشتري مؤكد">Yes, I bought it</option>
-                            <option value="زائر">No, just browsing</option>
+                            <option value="confirmed_buyer">Yes, I bought it</option>
+                            <option value="visitor">No, just browsing</option>
                         </select>
                     </div>
                 </div>
@@ -794,16 +794,16 @@
 
             const payload = {
                 type: "subscriber",
-                "الاسم": document.getElementById("subName").value.trim(),
-                "رقم_الهاتف": document.getElementById("subPhone").value.trim(),
-                "البريد_الإلكتروني": document.getElementById("subEmail").value.trim(),
-                "الدولة": document.getElementById("subCountry").value
+                name: document.getElementById("subName").value.trim(),
+                phone: document.getElementById("subPhone").value.trim(),
+                email: document.getElementById("subEmail").value.trim(),
+                country: document.getElementById("subCountry").value
             };
 
             try {
                 const res = await postToSheet(payload);
                 if (res && res.ok === false) throw new Error(res.error || "");
-                localStorage.setItem("markatooo_sub", JSON.stringify({ name: payload["الاسم"], phone: payload["رقم_الهاتف"] }));
+                localStorage.setItem("markatooo_sub", JSON.stringify({ name: payload.name, phone: payload.phone }));
                 syncUserLabel();
                 alert("You're on the list. We'll send new deals as they land.");
                 closeSubscriberModal();
@@ -831,15 +831,14 @@
 
             const payload = {
                 type: "merchant",
-                "اسم_التاجر": document.getElementById("merchName").value.trim(),
-                "اسم_المتجر": document.getElementById("merchStore").value.trim(),
-                "الدولة": document.getElementById("merchCountry").value,
-                "المنطقة": document.getElementById("merchArea").value.trim(),
-                "الواتساب": document.getElementById("merchWhatsapp").value.trim(),
-                "البريد_الإلكتروني": document.getElementById("merchEmail").value.trim(),
-                "القسم": document.getElementById("merchCategory").value.trim(),
-                "الحالة": "قيد المراجعة",
-                "ملاحظات": document.getElementById("merchNotes").value.trim()
+                merchant_name: document.getElementById("merchName").value.trim(),
+                store_name: document.getElementById("merchStore").value.trim(),
+                country: document.getElementById("merchCountry").value,
+                area: document.getElementById("merchArea").value.trim(),
+                whatsapp: document.getElementById("merchWhatsapp").value.trim(),
+                email: document.getElementById("merchEmail").value.trim(),
+                category: document.getElementById("merchCategory").value.trim(),
+                notes: document.getElementById("merchNotes").value.trim()
             };
 
             try {
@@ -875,14 +874,14 @@
 
             const payload = {
                 type: "review",
-                "المتجر": document.getElementById("revStore").value,
-                "رقم_المنتج": document.getElementById("revProdId").value,
-                "اسم_المنتج": document.getElementById("revProdTitle").value,
-                "رقم_المقيّم": document.getElementById("revPhone").value.trim(),
-                "حالة_المشتري": document.getElementById("revBuyerStatus").value,
-                "تقييم_التاجر": document.getElementById("revSellerRating").value,
-                "تقييم_المنتج": document.getElementById("revProductRating").value,
-                "التعليق": document.getElementById("revComment").value.trim()
+                store: document.getElementById("revStore").value,
+                product_id: document.getElementById("revProdId").value,
+                product_title: document.getElementById("revProdTitle").value,
+                reviewer_phone: document.getElementById("revPhone").value.trim(),
+                buyer_status: document.getElementById("revBuyerStatus").value,
+                seller_rating: document.getElementById("revSellerRating").value,
+                product_rating: document.getElementById("revProductRating").value,
+                comment: document.getElementById("revComment").value.trim()
             };
 
             try {
