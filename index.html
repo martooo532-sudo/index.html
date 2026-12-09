@@ -196,7 +196,7 @@
 
         <div id="emptyBox" class="hidden teal-panel rounded-2xl py-14 px-4 text-center">
             <i class="fa-solid fa-box-open text-4xl text-teal-400/50 mb-2"></i>
-            <p class="text-sm text-teal-100/80">No products match the current filters.</p>
+            <p id="emptyText" class="text-sm text-teal-100/80">No products match the current filters.</p>
         </div>
 
         <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
@@ -460,6 +460,7 @@
         };
 
         const DEFAULT_COUNTRY = "United States";
+        const ALWAYS_SHOWN_STORES = ["Amazon"];
 
         let productsData = [];
         let selectedStore = "";
@@ -764,6 +765,9 @@
 
         function buildStoresAndCategories(items) {
             const stores = [...new Set(items.map(i => String(i.store || "").trim()).filter(Boolean))];
+            ALWAYS_SHOWN_STORES.forEach(st => {
+                if (!stores.some(s => s.toLowerCase() === st.toLowerCase())) stores.push(st);
+            });
             const cats = [...new Set(items.map(i => String(i.category || "").trim()).filter(Boolean))];
 
             const storesBar = document.getElementById("storesBar");
@@ -851,6 +855,13 @@
             grid.innerHTML = "";
 
             if (!items.length) {
+                const emptyText = document.getElementById("emptyText");
+                if (emptyText) {
+                    const isAlwaysShown = selectedStore && ALWAYS_SHOWN_STORES.some(st => st.toLowerCase() === String(selectedStore).toLowerCase());
+                    emptyText.textContent = isAlwaysShown
+                        ? `No ${selectedStore} products yet. We are adding them soon.`
+                        : "No products match the current filters.";
+                }
                 emptyBox.classList.remove("hidden");
                 return;
             }
