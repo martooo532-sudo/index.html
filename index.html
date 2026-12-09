@@ -527,7 +527,38 @@
             }
         }
 
-        async function loadProducts() {
+        const PRODUCTS_TIMEOUT_MS = 15000;
+        let productsLoadPromise = null;
+
+        function fetchWithTimeout(url, ms) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), ms);
+            return fetch(url, { signal: controller.signal, cache: "no-store" })
+                .then(res => { clearTimeout(timer); return res; })
+                .catch(err => { clearTimeout(timer); throw err; });
+        }
+
+        async function fetchProductsOnce() {
+            const res = await fetchWithTimeout(`${WEB_APP_URL}?action=products&t=${Date.now()}`, PRODUCTS_TIMEOUT_MS);
+            if (!res.ok) {
+                throw new Error("HTTP " + res.status);
+            }
+            const data = await res.json();
+            if (!data || data.ok !== true) {
+                throw new Error((data && data.error) || "bad payload");
+            }
+            return Array.isArray(data.products) ? data.products : [];
+        }
+
+        function loadProducts() {
+            if (productsLoadPromise) {
+                return productsLoadPromise;
+            }
+            productsLoadPromise = runProductLoad().finally(() => { productsLoadPromise = null; });
+            return productsLoadPromise;
+        }
+
+        async function runProductLoad() {
             const loadingBox = document.getElementById("loadingBox");
             const errorBox = document.getElementById("errorBox");
             const errorText = document.getElementById("errorText");
@@ -535,24 +566,25 @@
 
             loadingBox.classList.remove("hidden");
             errorBox.classList.add("hidden");
-            grid.innerHTML = "";
 
             try {
-                const res = await fetch(`${WEB_APP_URL}?action=products&t=${Date.now()}`);
-                const data = await res.json();
-
-                if (!data.ok) {
-                    throw new Error(data.error || "Could not read the products from the sheet");
+                let items;
+                try {
+                    items = await fetchProductsOnce();
+                } catch (firstError) {
+                    items = await fetchProductsOnce();
                 }
 
-                productsData = Array.isArray(data.products) ? data.products : [];
+                productsData = items;
                 buildStoresAndCategories(productsData);
                 buildCountryFilter(productsData);
+                grid.innerHTML = "";
                 applyFilters();
             } catch (err) {
-                errorText.textContent = "Something went wrong loading the products. " + friendlyError(err);
-                errorBox.classList.remove("hidden");
+                console.warn("Product load failed:", err);
+                errorText.textContent = "The store could not load right now. Check your connection and try again.";
                 document.getElementById("productsCount").textContent = "0 products";
+                errorBox.classList.remove("hidden");
             } finally {
                 loadingBox.classList.add("hidden");
             }
