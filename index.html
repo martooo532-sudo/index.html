@@ -118,6 +118,40 @@
         </div>
     </nav>
 
+    <!-- Visit counter (real counts only) -->
+    <div class="max-w-6xl mx-auto px-3">
+        <div id="visitCounter" class="text-[11px] sm:text-xs text-teal-200/70 text-right py-1"></div>
+    </div>
+
+    <!-- Consent + notification opt-in (Arabic, RTL) -->
+    <div id="consentBar" class="fixed inset-x-0 bottom-0 z-[70] hidden px-2 pb-2">
+        <div class="max-w-4xl mx-auto rounded-2xl border border-teal-500/40 bg-[#05262c] shadow-2xl p-4" dir="rtl">
+            <p class="text-[13px] leading-6 text-teal-50">
+                بنستخدم عدّاد زيارات مجهول. ولو وافقت، بنسجل الصفحة والمنتج اللي تفتحه ونوع الجهاز ومصدر الزيارة، من غير اسمك أو تليفونك أو عنوان IP.
+                <a href="privacy.html" class="text-amber-300 underline">سياسة الخصوصية</a>
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+                <button id="consentAccept" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl">أوافق</button>
+                <button id="consentDecline" class="bg-[#061d22] hover:bg-teal-900/70 text-teal-100 border border-teal-500/25 font-semibold text-xs px-4 py-2 rounded-xl">لا أوافق</button>
+                <span class="text-[11px] text-teal-200/60">تقدر تغيّر رأيك في أي وقت.</span>
+            </div>
+            <div id="notifyBox" class="hidden mt-3 border-t border-teal-500/20 pt-3">
+                <p class="text-[13px] font-bold text-white">تحب نبلغك أول ما تنزل منتجات جديدة؟ (اختياري)</p>
+                <div class="mt-2 flex flex-col sm:flex-row gap-2">
+                    <select id="notifyChannel" class="bg-[#061d22] border border-teal-500/25 text-teal-50 text-xs rounded-xl px-3 py-2">
+                        <option value="whatsapp">واتساب</option>
+                        <option value="messenger">فيسبوك / ماسنجر</option>
+                        <option value="email">إيميل</option>
+                    </select>
+                    <input id="notifyContact" type="text" placeholder="رقمك أو بريدك" class="flex-1 bg-[#061d22] border border-teal-500/25 text-teal-50 text-xs rounded-xl px-3 py-2 outline-none">
+                    <button id="notifySubmit" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs px-4 py-2 rounded-xl">سجلني</button>
+                </div>
+                <p id="notifyMsg" class="mt-2 text-[11px] text-teal-200/70"></p>
+                <p class="mt-1 text-[11px] text-teal-200/60">بياناتك بتتسجل بس لما تضغط "سجلني". ولو غيرت رأيك، ابعت كلمة "إلغاء" على نفس القناة وبنشيلها.</p>
+            </div>
+        </div>
+    </div>
+
     <!-- Filters, stores, categories -->
     <header class="max-w-7xl mx-auto w-full px-4 pt-5 space-y-3">
         <div class="teal-panel rounded-2xl p-3.5 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
@@ -459,6 +493,8 @@
                 }, (ADS_CONFIG.rotateEverySeconds || 12) * 1000);
             }
             loadProducts();
+            initVisitCounter();
+            initConsent();
         }
 
         if (document.readyState === "loading") {
@@ -536,6 +572,165 @@
             } catch (_) {
                 return { ok: res.ok, raw: text };
             }
+        }
+
+        /* =========================================================
+           Consent, anonymous visitor log, notification opt-in
+           - Nothing is logged until the visitor presses "أوافق"
+           - No names, phones, emails or IP addresses in the visitor log
+           ========================================================= */
+        const CONSENT_WORDING = "أوافق على تسجيل بيانات زيارة مجهولة (الصفحة، المنتج، نوع الجهاز، مصدر الزيارة) واستخدامها لتحسين المحتوى والاستهداف لاحقاً.";
+        const NOTIFY_WORDING = "أوافق على استلام إشعارات بالمنتجات الجديدة على القناة اللي اخترتها، وأعرف إني أقدر ألغي في أي وقت.";
+        const CONSENT_KEY = "mk_consent_v1";
+        let consentState = "";
+        let productLogged = {};
+
+        function readConsent() {
+            try {
+                const raw = localStorage.getItem(CONSENT_KEY);
+                if (!raw) return "";
+                const obj = JSON.parse(raw);
+                return obj && (obj.v === "accepted" || obj.v === "declined") ? obj.v : "";
+            } catch (_) { return ""; }
+        }
+
+        function writeConsent(v) {
+            consentState = v;
+            try {
+                localStorage.setItem(CONSENT_KEY, JSON.stringify({ v: v, at: new Date().toISOString(), wording: CONSENT_WORDING }));
+            } catch (_) {}
+        }
+
+        function trafficSource() {
+            try {
+                const p = new URLSearchParams(location.search);
+                const utm = (p.get("utm_source") || p.get("source") || "").toLowerCase();
+                const raw = utm || (document.referrer || "").toLowerCase();
+                if (!raw) return "direct";
+                if (/whatsapp|wa\.me/.test(raw)) return "whatsapp";
+                if (/tiktok/.test(raw)) return "tiktok";
+                if (/instagram/.test(raw)) return "instagram";
+                if (/facebook|fb\.|messenger|m\.me/.test(raw)) return "facebook";
+                return "other";
+            } catch (_) { return "direct"; }
+        }
+
+        function deviceType() {
+            const w = window.innerWidth || 1024;
+            return (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || w < 768) ? "mobile" : "desktop";
+        }
+
+        function sendLog(extra) {
+            if (consentState !== "accepted") return;
+            const params = new URLSearchParams(Object.assign({
+                action: "log",
+                consent: "accepted",
+                page: location.pathname || "/index.html",
+                device: deviceType(),
+                ref: trafficSource(),
+                wording: CONSENT_WORDING,
+                t: Date.now()
+            }, extra || {}));
+            fetch(WEB_APP_URL + "?" + params.toString(), { cache: "no-store" }).catch(() => {});
+        }
+
+        function initConsent() {
+            consentState = readConsent();
+            const bar = document.getElementById("consentBar");
+            const box = document.getElementById("notifyBox");
+            const accept = document.getElementById("consentAccept");
+            const decline = document.getElementById("consentDecline");
+            if (!bar || !accept || !decline) return;
+
+            if (!consentState) bar.classList.remove("hidden");
+            if (consentState === "accepted" && box) box.classList.remove("hidden");
+
+            accept.addEventListener("click", function () {
+                writeConsent("accepted");
+                bar.classList.add("hidden");
+                if (box) box.classList.remove("hidden");
+                sendLog({ product: "" });
+            });
+
+            decline.addEventListener("click", function () {
+                writeConsent("declined");
+                bar.classList.add("hidden");
+                if (box) box.classList.add("hidden");
+            });
+
+            const submit = document.getElementById("notifySubmit");
+            if (submit) {
+                submit.addEventListener("click", async function () {
+                    const channelEl = document.getElementById("notifyChannel");
+                    const contactEl = document.getElementById("notifyContact");
+                    const msg = document.getElementById("notifyMsg");
+                    const contact = (contactEl.value || "").trim();
+                    if (contact.length < 5) {
+                        if (msg) msg.textContent = "اكتب رقمك أو بريدك الأول.";
+                        return;
+                    }
+                    if (consentState !== "accepted") writeConsent("accepted");
+                    submit.disabled = true;
+                    try {
+                        const params = new URLSearchParams({
+                            action: "notify",
+                            channel: channelEl.value,
+                            contact: contact,
+                            ref: trafficSource(),
+                            wording: NOTIFY_WORDING,
+                            t: Date.now()
+                        });
+                        const res = await fetch(WEB_APP_URL + "?" + params.toString(), { cache: "no-store" });
+                        const data = await res.json();
+                        if (data && data.ok === true) {
+                            if (msg) msg.textContent = "تم التسجيل. هنبلغك أول ما ينزل جديد، وأي وقت تكتب إلغاء بنشيل بياناتك.";
+                            contactEl.value = "";
+                        } else if (msg) {
+                            msg.textContent = "البيانات مش مظبوطة، راجع الرقم أو البريد.";
+                        }
+                    } catch (_) {
+                        if (msg) msg.textContent = "حصلت مشكلة في الاتصال، جرب تاني.";
+                    }
+                    submit.disabled = false;
+                });
+            }
+
+            document.addEventListener("click", function (e) {
+                const el = e.target;
+                const card = el && el.closest ? el.closest("[data-ptitle]") : null;
+                if (!card) return;
+                const title = card.getAttribute("data-ptitle") || "";
+                const pid = card.getAttribute("data-pid") || "";
+                const key = pid || title;
+                if (!key || productLogged[key]) return;
+                productLogged[key] = true;
+                sendLog({ product: title });
+            }, true);
+        }
+
+        /* =========================================================
+           Visit counter
+           - Real counts only, from the Apps Script sheet
+           - One count per browser per day, using a local flag
+           - Nothing about the visitor is sent or stored
+           ========================================================= */
+        async function initVisitCounter() {
+            const el = document.getElementById("visitCounter");
+            if (!el) return;
+            const localToday = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+            let action = "stats";
+            try {
+                if (localStorage.getItem("mk_visit_day") !== localToday) action = "hit";
+            } catch (_) {}
+            try {
+                const res = await fetch(WEB_APP_URL + "?action=" + action + "&t=" + Date.now(), { cache: "no-store" });
+                const data = await res.json();
+                if (!data || data.ok !== true) return;
+                el.textContent = "Visits today: " + data.today + "  ·  Total visits: " + data.total;
+                if (action === "hit") {
+                    try { localStorage.setItem("mk_visit_day", localToday); } catch (_) {}
+                }
+            } catch (_) {}
         }
 
         const PRODUCTS_TIMEOUT_MS = 15000;
@@ -732,6 +927,8 @@
 
                 const card = document.createElement("div");
                 card.className = "product-card rounded-2xl overflow-hidden flex flex-col";
+                card.setAttribute("data-pid", String(p.id || ""));
+                card.setAttribute("data-ptitle", String(p.title || ""));
                 card.innerHTML = `
                     <div class="relative h-52 bg-[#051b1f] overflow-hidden">
                         <img src="${escapeAttr(img)}" alt="${escapeAttr(p.title || "")}" class="w-full h-full object-cover" onerror="this.src='${fallbackImg}'">
