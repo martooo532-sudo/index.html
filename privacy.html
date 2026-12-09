@@ -96,65 +96,84 @@
         </div>
     </nav>
 
-    <main class="max-w-3xl mx-auto w-full px-4 py-8 flex-grow">
+        <main class="max-w-3xl mx-auto w-full px-4 py-8 flex-grow">
         <div class="teal-panel rounded-2xl p-6 sm:p-8">
             <h2 class="text-2xl font-extrabold text-amber-400 mb-1">Privacy Policy</h2>
             <p class="text-xs text-teal-200/70 mb-6">Last updated: December 9, 2026</p>
 
             <div class="space-y-5 text-sm text-teal-100/90 leading-relaxed">
-                <p>Markatooo lists deals from independent stores. This page explains in plain English what the site does with your information. The short version: browsing needs no account, nothing is bought or paid for on this site, and the only details we keep are the ones you type into our three forms.</p>
+                <p>Markatooo lists deals from independent stores. This page explains in plain English what the site does with your information. The short version: browsing needs no account, nothing is bought or paid for on this site, the details we keep are the ones you type into our forms, and we count visits with a few simple tools so we know which deals people like.</p>
 
                 <section>
                     <h3 class="text-base font-bold text-teal-50 mb-1.5">1. Browsing</h3>
-                    <p>You can read every deal without an account, a login or a password. We do not ask for your name or email to look around, and this site sets no cookies of its own.</p>
+                    <p>You can read every deal without an account, a login or a password. We do not ask for your name or email to look around.</p>
                 </section>
 
                 <section>
                     <h3 class="text-base font-bold text-teal-50 mb-1.5">2. What we collect when you fill in a form</h3>
                     <ul class="list-disc pl-5 space-y-2">
-                        <li><strong class="text-teal-50">Deal alerts (the Sign up button):</strong> your name, phone number, email if you choose to give one, and your country. The site sends these to a Google Sheet we keep, and your browser also saves your name and phone on your own device so the site can greet you next time.</li>
-                        <li><strong class="text-teal-50">Store signup (the Add your store button):</strong> your name, store name, country, city and state, WhatsApp number, email if you choose to give one, category, and any notes you add. These go to the same Google Sheet and wait there for review.</li>
-                        <li><strong class="text-teal-50">Reviews:</strong> the store and product you review, your phone number, whether you bought, your two ratings and your comment. These go to the Google Sheet as well.</li>
+                        <li><strong class="text-teal-50">Deal alerts (the Sign up button):</strong> your name, phone number, email if you choose to give one, and your country.</li>
+                        <li><strong class="text-teal-50">Store signup (the Add your store button):</strong> your name, store name, country, city and state, WhatsApp number, email if you choose to give one, category, and any notes you add.</li>
+                        <li><strong class="text-teal-50">Reviews:</strong> the store and product you review, your phone number, whether you bought, your two ratings and your comment.</li>
                     </ul>
+                    <p class="mt-2">These go to a Google Sheet we keep. Your browser also saves the name and phone from the deal alert form on your own device, so the site can greet you next time.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">3. What we do not do</h3>
-                    <p>There are no accounts or passwords on this site. There is no checkout, so we never see a card number or payment detail. We do not run an analytics service, advertising pixels or tracking cookies, and we do not sell your details to anyone.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">3. What we measure about visits</h3>
+                    <p><strong class="text-teal-50">The visit counter (everyone).</strong> Every page load adds one to a counter kept in our own Google Sheet. The sheet holds one row per day with the date and the number of visits, nothing else. No name, no phone, no email, no IP address, no device details.</p>
+                    <p class="mt-2"><strong class="text-teal-50">The visitor log (only if you press "أوافق").</strong> If you accept, we also keep a row for that visit: the date and time, the page, the product you opened, the type of device (phone or computer), and where you came from (direct, WhatsApp, Facebook, TikTok, Instagram, or another site, including a tag we put on a link we shared such as <span class="text-teal-50">utm_source=tiktok</span>). We store the sentence you agreed to and the moment you agreed. We do not store your name, your phone number, your email address or your IP address. If you press "لا أوافق", no row is written at all.</p>
+                    <p class="mt-2">Country is a column in the sheet that stays empty for now: our page does not ask any outside service where you are.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">4. Where your details are stored</h3>
-                    <p>Form submissions are stored in Google Sheets, through a Google Apps Script web app, and this site is hosted on GitHub Pages. Google and GitHub process that data on our behalf under their own terms.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">4. Cookies and similar technologies</h3>
+                    <p>The site sets no advertising or analytics cookies today, and it loads no third-party tracking script. It saves two small values in your own browser's local storage, on your device only:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li><span class="text-teal-50">mk_visit_day</span> - today's date, so one browser is not counted as a new visit every time you refresh.</li>
+                        <li><span class="text-teal-50">mk_consent_v1</span> - your answer to the banner, the sentence you agreed to, and when you answered, so we do not ask again on every page.</li>
+                    </ul>
+                    <p class="mt-2">The banner appears the first time you visit. Accepting and declining are equally easy, and nothing optional is written before you decide. You can clear both values by clearing your browser's site data, and the banner will ask again.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">5. Other companies your browser talks to</h3>
-                    <p>To look the way it does, the site loads styling, icons and fonts from Tailwind CDN, Cloudflare (Font Awesome) and Google Fonts, and product photos from the retailer hosting each image. Each of those receives your IP address as part of serving the file. Clicking View deal takes you to Temu, Walmart or another retailer, where that retailer's own privacy policy applies to your order. Clicking a WhatsApp button opens WhatsApp, which is run by Meta, and that chat is between you and the seller.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">5. Advertising</h3>
+                    <p>The site shows no third-party ads today. If we add an ad network later, we will name it here, ask you before it loads, and this page will say what it collects before it happens.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">6. How long we keep it</h3>
-                    <p>Deal alert, store and review entries stay in the sheet until you ask us to remove them.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">6. The phone numbers from our forms, and the alerts you ask for</h3>
+                    <p>We use the phone number you give us to send you the deal messages you asked for, and to answer you on WhatsApp. We do not sell your details, and we do not upload them to an advertising platform. Every deal message tells you how to stop, and you can stop at any time by replying STOP or by messaging us on WhatsApp. If we ever want to use your details to reach you with ads somewhere else, we will ask you first and this page will say so before it happens.</p>
+                    <p class="mt-2"><strong class="text-teal-50">New-product alerts (optional, your choice):</strong> in the same banner you can ask us to tell you when new products arrive. You pick the channel yourself - WhatsApp, Facebook/Messenger or email - and you type the contact yourself. Nothing is saved until you press "سجلني", and what we keep is only the channel, the contact you typed, where you came from, the sentence you agreed to and the date. Every alert we send tells you how to stop. To stop, write the word "إلغاء" on the same channel, or message us on WhatsApp, and we delete that contact from the list.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">7. Asking us to delete your details</h3>
-                    <p>Message us on WhatsApp at <strong class="text-teal-50">+20 109 014 7146</strong> from the number you used, and tell us you want your details removed. We will delete your entries from the sheet and stop any deal messages. You can also clear this site's storage in your own browser at any time, which removes the name and phone saved on your device.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">7. Who processes it for us</h3>
+                    <p>Our forms, the visit counter, the visitor log and the alert list are all stored in Google Sheets, through a Google Apps Script web app we run ourselves. The site is hosted by GitHub Pages. We do not use Google Analytics or an advertising network today. Our pages also load styling, icons and fonts from Tailwind CDN, Cloudflare and Google Fonts, and product photos from the retailer hosting each image; each of those receives your IP address as part of serving the file. Clicking View deal takes you to Temu, Walmart or another retailer, where that retailer's own privacy policy applies to your order. Clicking a WhatsApp button opens WhatsApp, which is run by Meta.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">8. Children</h3>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">8. How long we keep it</h3>
+                    <p>Form entries stay in the sheet until you ask us to remove them. Visitor-log rows are deleted after 12 months. Alert contacts stay until you write "إلغاء" or ask us to remove them.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">9. Your choices</h3>
+                    <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it. You can refuse the visitor log and still use the site, and you can stop the alerts at any time. We do not sell personal information. Message us on WhatsApp at <strong class="text-teal-50">+20 109 014 7146</strong> from the number you used and tell us what you want; we will act on it and confirm back to you.</p>
+                </section>
+
+                <section>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">10. Children</h3>
                     <p>This site is not directed to children under 13, and we do not knowingly collect their details.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">9. Changes</h3>
-                    <p>If this policy changes, we will change the date at the top of this page.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">11. Changes</h3>
+                    <p>If this policy changes, we will change the date at the top of this page. If we add a new tool that collects something new, we will say so here and ask you again where the law requires it.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">10. Contact</h3>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">12. Contact</h3>
                     <p>WhatsApp: <strong class="text-teal-50">+20 109 014 7146</strong></p>
                 </section>
             </div>
