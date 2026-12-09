@@ -126,14 +126,16 @@
     <!-- Consent + notification opt-in (Arabic, RTL) -->
     <div id="consentBar" class="fixed inset-x-0 bottom-0 z-[70] hidden px-2 pb-2">
         <div class="max-w-4xl mx-auto rounded-2xl border border-teal-500/40 bg-[#05262c] shadow-2xl p-4" dir="rtl">
-            <p class="text-[13px] leading-6 text-teal-50">
-                بنستخدم عدّاد زيارات مجهول. ولو وافقت، بنسجل الصفحة والمنتج اللي تفتحه ونوع الجهاز ومصدر الزيارة، من غير اسمك أو تليفونك أو عنوان IP.
-                <a href="privacy.html" class="text-amber-300 underline">سياسة الخصوصية</a>
-            </p>
-            <div class="mt-3 flex flex-wrap items-center gap-2">
-                <button id="consentAccept" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl">أوافق</button>
-                <button id="consentDecline" class="bg-[#061d22] hover:bg-teal-900/70 text-teal-100 border border-teal-500/25 font-semibold text-xs px-4 py-2 rounded-xl">لا أوافق</button>
-                <span class="text-[11px] text-teal-200/60">تقدر تغيّر رأيك في أي وقت.</span>
+            <div id="consentAsk">
+                <p class="text-[13px] leading-6 text-teal-50">
+                    بنستخدم عدّاد زيارات مجهول. ولو وافقت، بنسجل الصفحة والمنتج اللي تفتحه ونوع الجهاز ومصدر الزيارة، من غير اسمك أو تليفونك أو عنوان IP.
+                    <a href="privacy.html" class="text-amber-300 underline">سياسة الخصوصية</a>
+                </p>
+                <div class="mt-3 flex flex-wrap items-center gap-2">
+                    <button id="consentAccept" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl">أوافق</button>
+                    <button id="consentDecline" class="bg-[#061d22] hover:bg-teal-900/70 text-teal-100 border border-teal-500/25 font-semibold text-xs px-4 py-2 rounded-xl">لا أوافق</button>
+                    <span class="text-[11px] text-teal-200/60">تقدر تغيّر رأيك في أي وقت.</span>
+                </div>
             </div>
             <div id="notifyBox" class="hidden mt-3 border-t border-teal-500/20 pt-3">
                 <p class="text-[13px] font-bold text-white">تحب نبلغك أول ما تنزل منتجات جديدة؟ (اختياري)</p>
@@ -148,6 +150,7 @@
                 </div>
                 <p id="notifyMsg" class="mt-2 text-[11px] text-teal-200/70"></p>
                 <p class="mt-1 text-[11px] text-teal-200/60">بياناتك بتتسجل بس لما تضغط "سجلني". ولو غيرت رأيك، ابعت كلمة "إلغاء" على نفس القناة وبنشيلها.</p>
+                <button id="consentClose" class="mt-2 text-[11px] text-teal-200/60 underline">إغلاق</button>
             </div>
         </div>
     </div>
@@ -647,10 +650,15 @@
 
             accept.addEventListener("click", function () {
                 writeConsent("accepted");
-                bar.classList.add("hidden");
+                const ask = document.getElementById("consentAsk");
+                if (ask) ask.classList.add("hidden");
                 if (box) box.classList.remove("hidden");
+                bar.classList.remove("hidden");
                 sendLog({ product: "" });
             });
+
+            const closeBtn = document.getElementById("consentClose");
+            if (closeBtn) closeBtn.addEventListener("click", function () { bar.classList.add("hidden"); });
 
             decline.addEventListener("click", function () {
                 writeConsent("declined");
