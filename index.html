@@ -547,9 +547,15 @@
         let tsWidgetId = null;
         let tsResolver = null;
 
-        function tsInit() {
-            if (tsWidgetId !== null) return;
-            if (typeof turnstile === "undefined") return;
+        function tsResolve(tok) {
+            const r = tsResolver;
+            tsResolver = null;
+            if (r) r(tok || "");
+        }
+
+        function tsEnsure() {
+            if (tsWidgetId !== null) return tsWidgetId;
+            if (typeof turnstile === "undefined") return null;
             try {
                 tsWidgetId = turnstile.render("#tsWidget", {
                     sitekey: TS_SITE_KEY,
@@ -561,67 +567,49 @@
             } catch (e) {
                 tsWidgetId = null;
             }
+            return tsWidgetId;
         }
 
-        function tsResolve(tok) {
-            const r = tsResolver;
-            tsResolver = null;
-            if (r) r(tok);
-        }
-
-        function turnstileToken() {
+        function tsWait(ms) {
             return new Promise(function (resolve) {
-                tsInit();
-                if (tsWidgetId === null) {
-                    setTimeout(function () {
-                        tsInit();
-                        if (tsWidgetId === null) { resolve(""); return; }
-                        runTs(resolve);
-                    }, 1500);
-                    return;
-                }
-                runTs(resolve);
+                tsResolver = resolve;
+                setTimeout(function () {
+                    if (tsResolver === resolve) { tsResolver = null; resolve(""); }
+                }, ms);
             });
         }
 
-        function runTs(resolve) {
-            let done = false;
-            const finish = function (tok) {
-                if (done) return;
-                done = true;
-                resolve(tok || "");
-            };
-            tsResolver = finish;
-            try {
-                turnstile.execute(tsWidgetId);
-            } catch (e) {
-                tsResolver = null;
-                finish("");
-                return;
+        async function turnstileToken() {
+            let id = tsEnsure();
+            if (id === null) {
+                await new Promise(function (r) { setTimeout(r, 1500); });
+                id = tsEnsure();
+                if (id === null) return "";
             }
-            setTimeout(function () {
-                if (tsResolver === finish) { tsResolver = null; }
-                finish("");
-            }, 12000);
+            let tok = "";
+            try { tok = turnstile.getResponse(id) || ""; } catch (e) { tok = ""; }
+            if (!tok) tok = await tsWait(15000);
+            return tok || "";
         }
 
         async function postToSheet(payloadObj) {
             let token = "";
-            try {
-                token = await turnstileToken();
-            } catch (e) {
-                token = "";
-            }
+            try { token = await turnstileToken(); } catch (e) { token = ""; }
             const params = new URLSearchParams();
             Object.keys(payloadObj).forEach(key => {
                 params.append(key, payloadObj[key] ?? "");
             });
             if (token) params.append("cf-turnstile-response", token);
 
-            const res = await fetch(WEB_APP_URL, {
-                method: "POST",
-                body: params
-            });
+            let res;
+            try {
+                res = await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    body: params
+                });
+            } finally {
+                try { if (tsWidgetId !== null) turnstile.reset(tsWidgetId); } catch (e) {}
+            }
             const text = await res.text();
             try {
                 return JSON.parse(text);
