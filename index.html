@@ -74,6 +74,7 @@
             100% { transform: translateX(-50%); }
         }
     </style>
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -541,11 +542,81 @@
             }
         }
 
+        /* Cloudflare Turnstile: invisible check on every form submission */
+        const TS_SITE_KEY = "0x4AAAAAAGoNe-uoPN8IPDDq";
+        let tsWidgetId = null;
+        let tsResolver = null;
+
+        function tsInit() {
+            if (tsWidgetId !== null) return;
+            if (typeof turnstile === "undefined") return;
+            try {
+                tsWidgetId = turnstile.render("#tsWidget", {
+                    sitekey: TS_SITE_KEY,
+                    size: "invisible",
+                    callback: function (tok) { tsResolve(tok || ""); },
+                    "error-callback": function () { tsResolve(""); },
+                    "timeout-callback": function () { tsResolve(""); }
+                });
+            } catch (e) {
+                tsWidgetId = null;
+            }
+        }
+
+        function tsResolve(tok) {
+            const r = tsResolver;
+            tsResolver = null;
+            if (r) r(tok);
+        }
+
+        function turnstileToken() {
+            return new Promise(function (resolve) {
+                tsInit();
+                if (tsWidgetId === null) {
+                    setTimeout(function () {
+                        tsInit();
+                        if (tsWidgetId === null) { resolve(""); return; }
+                        runTs(resolve);
+                    }, 1500);
+                    return;
+                }
+                runTs(resolve);
+            });
+        }
+
+        function runTs(resolve) {
+            let done = false;
+            const finish = function (tok) {
+                if (done) return;
+                done = true;
+                resolve(tok || "");
+            };
+            tsResolver = finish;
+            try {
+                turnstile.execute(tsWidgetId);
+            } catch (e) {
+                tsResolver = null;
+                finish("");
+                return;
+            }
+            setTimeout(function () {
+                if (tsResolver === finish) { tsResolver = null; }
+                finish("");
+            }, 12000);
+        }
+
         async function postToSheet(payloadObj) {
+            let token = "";
+            try {
+                token = await turnstileToken();
+            } catch (e) {
+                token = "";
+            }
             const params = new URLSearchParams();
             Object.keys(payloadObj).forEach(key => {
                 params.append(key, payloadObj[key] ?? "");
             });
+            if (token) params.append("cf-turnstile-response", token);
 
             const res = await fetch(WEB_APP_URL, {
                 method: "POST",
@@ -1006,5 +1077,6 @@
             return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
         }
     </script>
+    <div id="tsWidget" style="position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"></div>
 </body>
 </html>
