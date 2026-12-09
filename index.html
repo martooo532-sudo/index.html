@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Markatooo | ماركاتو - عروض المتاجر والمنتجات</title>
+    <title>Markatooo | Deals from independent stores</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg-main: #072227;
@@ -18,7 +18,7 @@
         }
 
         body {
-            font-family: 'Cairo', sans-serif;
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
             background: radial-gradient(circle at top right, #0e3d46 0%, #072227 55%, #041518 100%);
             background-attachment: fixed;
             color: #f1f5f9;
@@ -71,27 +71,27 @@
 
         @keyframes marqueeScroll {
             0% { transform: translateX(0); }
-            100% { transform: translateX(50%); }
+            100% { transform: translateX(-50%); }
         }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
-    <!-- الشريط المتحرك العلوي -->
+    <!-- Top marquee -->
     <div class="bg-[#04181c] border-b border-teal-500/25 py-2 px-3 text-xs text-teal-100">
         <div class="max-w-7xl mx-auto marquee-wrapper">
             <div class="marquee-track font-semibold">
-                <span>🔥 مرحباً بك في Markatooo — تواصل مباشر مع التجار عبر واتساب بدون عمولات مخفية</span>
-                <span>⚡ أقوى العروض والخصومات اليومية من المتاجر وعروض الأفلييت</span>
-                <span>🏪 هل تملك متجراً؟ سجّل بياناتك الآن وابدأ عرض منتجاتك للعملاء</span>
-                <span>🔥 مرحباً بك في Markatooo — تواصل مباشر مع التجار عبر واتساب بدون عمولات مخفية</span>
-                <span>⚡ أقوى العروض والخصومات اليومية من المتاجر وعروض الأفلييت</span>
-                <span>🏪 هل تملك متجراً؟ سجّل بياناتك الآن وابدأ عرض منتجاتك للعملاء</span>
+                <span><i class="fa-solid fa-fire text-amber-400 mr-1.5"></i>Welcome to Markatooo. Message sellers directly on WhatsApp, no hidden fees.</span>
+                <span><i class="fa-solid fa-bolt text-amber-300 mr-1.5"></i>Fresh deals and discounts from independent stores, every day.</span>
+                <span><i class="fa-solid fa-store text-teal-300 mr-1.5"></i>Own a store? Sign up and put your products in front of shoppers.</span>
+                <span><i class="fa-solid fa-fire text-amber-400 mr-1.5"></i>Welcome to Markatooo. Message sellers directly on WhatsApp, no hidden fees.</span>
+                <span><i class="fa-solid fa-bolt text-amber-300 mr-1.5"></i>Fresh deals and discounts from independent stores, every day.</span>
+                <span><i class="fa-solid fa-store text-teal-300 mr-1.5"></i>Own a store? Sign up and put your products in front of shoppers.</span>
             </div>
         </div>
     </div>
 
-    <!-- شريط التنقل -->
+    <!-- Navbar -->
     <nav class="sticky top-0 z-30 bg-[#061e23]/90 backdrop-blur-md border-b border-teal-500/20">
         <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
             <div class="flex items-center gap-3">
@@ -100,226 +100,223 @@
                 </div>
                 <div>
                     <h1 class="text-xl font-extrabold text-amber-400 leading-tight">Markatooo</h1>
-                    <p class="text-[11px] text-teal-200/75">سوق العروض والمتاجر المباشرة</p>
+                    <p class="text-[11px] text-teal-200/75">Deals straight from independent stores</p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2 flex-wrap">
                 <button onclick="openMerchantModal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-3.5 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition">
                     <i class="fa-solid fa-plus"></i>
-                    <span>سجّل متجرك كتاجر</span>
+                    <span>Add your store</span>
                 </button>
 
                 <button onclick="openSubscriberModal()" class="bg-teal-900/80 hover:bg-teal-800 text-teal-100 border border-teal-500/30 font-semibold px-3 py-2 rounded-xl text-xs sm:text-sm flex items-center gap-1.5 transition">
                     <i class="fa-solid fa-user-check"></i>
-                    <span id="navUserLabel">نافذة التسجيل</span>
+                    <span id="navUserLabel">Sign up</span>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- الفلاتر وأشرطة المتاجر والأقسام -->
+    <!-- Filters, stores, categories -->
     <header class="max-w-7xl mx-auto w-full px-4 pt-5 space-y-3">
         <div class="teal-panel rounded-2xl p-3.5 flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
             <div class="relative flex-1">
-                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-teal-300/70 text-sm"></i>
-                <input id="searchInput" type="text" oninput="applyFilters()" placeholder="ابحث عن منتج، متجر، أو منطقة..."
-                    class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl pr-10 pl-3.5 py-2 text-sm text-white outline-none">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-300/70 text-sm"></i>
+                <input id="searchInput" type="text" oninput="applyFilters()" placeholder="Search products, stores, or cities..."
+                    class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl pl-10 pr-3.5 py-2 text-sm text-white outline-none">
             </div>
 
             <div class="flex flex-wrap gap-2 items-center">
                 <div class="flex items-center gap-1.5 bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs sm:text-sm">
-                    <span class="text-teal-200/80">الدولة:</span>
+                    <span class="text-teal-200/80">Country:</span>
                     <select id="countryFilter" onchange="applyFilters()" class="bg-transparent text-amber-300 font-bold outline-none">
-                        <option value="" class="bg-[#072227]">الكل</option>
-                        <option value="مصر" selected class="bg-[#072227]">مصر</option>
-                        <option value="السعودية" class="bg-[#072227]">السعودية</option>
-                        <option value="الإمارات" class="bg-[#072227]">الإمارات</option>
+                        <option value="" class="bg-[#072227]">All countries</option>
+                        <option value="United States" selected class="bg-[#072227]">United States</option>
                     </select>
                 </div>
 
                 <select id="sortFilter" onchange="applyFilters()" class="bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-teal-100 outline-none">
-                    <option value="default" class="bg-[#072227]">الترتيب الافتراضي</option>
-                    <option value="low-high" class="bg-[#072227]">السعر: الأقل للأعلى</option>
-                    <option value="high-low" class="bg-[#072227]">السعر: الأعلى للأقل</option>
+                    <option value="default" class="bg-[#072227]">Sort: Featured</option>
+                    <option value="low-high" class="bg-[#072227]">Price: low to high</option>
+                    <option value="high-low" class="bg-[#072227]">Price: high to low</option>
                 </select>
             </div>
         </div>
 
-        <!-- شريط المتاجر -->
+        <!-- Stores bar -->
         <div class="teal-panel rounded-2xl p-3 flex items-center gap-2 overflow-x-auto">
-            <span class="text-xs font-bold text-teal-200/80 shrink-0 ml-1">المتاجر:</span>
+            <span class="text-xs font-bold text-teal-200/80 shrink-0 mr-1">Stores:</span>
             <div id="storesBar" class="flex items-center gap-2">
-                <button data-store="" onclick="selectStore('')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shrink-0">كل المتاجر</button>
+                <button data-store="" onclick="selectStore('')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-slate-950 shrink-0">All stores</button>
             </div>
         </div>
 
-        <!-- شريط الأقسام -->
+        <!-- Categories bar -->
         <div class="teal-panel rounded-2xl p-3 flex items-center gap-2 overflow-x-auto">
-            <span class="text-xs font-bold text-teal-200/80 shrink-0 ml-1">الأقسام:</span>
+            <span class="text-xs font-bold text-teal-200/80 shrink-0 mr-1">Categories:</span>
             <div id="categoriesBar" class="flex items-center gap-2">
-                <button data-cat="" onclick="selectCategory('')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-400 text-slate-950 shrink-0">كل الأقسام</button>
+                <button data-cat="" onclick="selectCategory('')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-teal-400 text-slate-950 shrink-0">All categories</button>
             </div>
         </div>
 
-        <!-- مساحة إعلانية علوية متغيرة ومريحة -->
+        <!-- Rotating top ad -->
         <div id="topAdSlot" class="ad-slot-box rounded-2xl p-3 min-h-[76px] flex items-center justify-center"></div>
     </header>
 
-    <!-- العروض -->
+    <!-- Deals -->
     <main class="max-w-7xl mx-auto w-full px-4 py-6 flex-grow">
         <div class="flex items-center justify-between mb-4">
-            <h2 id="sectionHeading" class="text-lg sm:text-xl font-extrabold text-amber-400">العروض</h2>
-            <span id="productsCount" class="text-xs text-teal-200/80 bg-teal-950/80 border border-teal-500/20 px-3 py-1 rounded-full">0 منتج متاح</span>
+            <h2 id="sectionHeading" class="text-lg sm:text-xl font-extrabold text-amber-400">Deals</h2>
+            <span id="productsCount" class="text-xs text-teal-200/80 bg-teal-950/80 border border-teal-500/20 px-3 py-1 rounded-full">0 products</span>
         </div>
 
         <div id="loadingBox" class="teal-panel rounded-2xl py-16 text-center">
             <div class="w-10 h-10 border-4 border-amber-400 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-            <p class="text-sm text-teal-100/80">جاري تحميل المنتجات والعروض...</p>
+            <p class="text-sm text-teal-100/80">Loading products and deals...</p>
         </div>
 
         <div id="errorBox" class="hidden teal-panel rounded-2xl py-12 px-4 text-center border-red-400/30">
             <i class="fa-solid fa-circle-exclamation text-3xl text-red-400 mb-2"></i>
-            <p id="errorText" class="text-sm text-red-200 mb-3">تعذر تحميل المنتجات حالياً.</p>
-            <button onclick="loadProducts()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl">إعادة المحاولة</button>
+            <p id="errorText" class="text-sm text-red-200 mb-3">We couldn't load the products right now.</p>
+            <button onclick="loadProducts()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl">Try again</button>
         </div>
 
         <div id="emptyBox" class="hidden teal-panel rounded-2xl py-14 px-4 text-center">
             <i class="fa-solid fa-box-open text-4xl text-teal-400/50 mb-2"></i>
-            <p class="text-sm text-teal-100/80">لا توجد منتجات مطابقة للفلتر الحالي.</p>
+            <p class="text-sm text-teal-100/80">No products match the current filters.</p>
         </div>
 
         <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
 
-        <!-- مساحة إعلانية سفلية متغيرة قبل الفوتر -->
+        <!-- Rotating bottom ad -->
         <div id="bottomAdSlot" class="ad-slot-box rounded-2xl p-3 mt-8 min-h-[76px] flex items-center justify-center"></div>
     </main>
 
-    <!-- فوتر -->
+    <!-- Footer -->
     <footer class="bg-[#04181c] border-t border-teal-500/20 py-5 text-center text-xs text-teal-200/65">
-        <p>© 2026 Markatooo — جميع الحقوق محفوظة</p>
+        <p>© 2026 Markatooo. All rights reserved.</p>
     </footer>
 
-    <!-- نافذة تسجيل المشترين -->
+    <!-- Shopper signup -->
     <div id="subscriberModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="teal-panel w-full max-w-md rounded-2xl p-6 relative">
-            <button onclick="closeSubscriberModal()" class="absolute top-4 left-4 text-teal-200/70 hover:text-white">
+            <button onclick="closeSubscriberModal()" class="absolute top-4 right-4 text-teal-200/70 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <h3 class="text-lg font-extrabold text-amber-400 mb-1">تسجيل بيانات المشتري / الزائر</h3>
-            <p class="text-xs text-teal-200/75 mb-4">سجّل بياناتك ليصلك جديد العروض بسهولة</p>
+            <h3 class="text-lg font-extrabold text-amber-400 mb-1">Get new deals by text</h3>
+            <p class="text-xs text-teal-200/75 mb-4">Leave your details and we'll send new deals as they land</p>
 
             <form id="subscriberForm" onsubmit="submitSubscriber(event)" class="space-y-3">
                 <div>
-                    <label class="block text-xs text-teal-100 mb-1">الاسم</label>
-                    <input id="subName" type="text" required placeholder="اكتب اسمك"
+                    <label class="block text-xs text-teal-100 mb-1">Name</label>
+                    <input id="subName" type="text" required placeholder="Your name"
                         class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs text-teal-100 mb-1">رقم الهاتف</label>
-                    <input id="subPhone" type="tel" required placeholder="01012345678"
+                    <label class="block text-xs text-teal-100 mb-1">Phone number</label>
+                    <input id="subPhone" type="tel" required placeholder="(555) 123-4567"
                         class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs text-teal-100 mb-1">البريد الإلكتروني (اختياري)</label>
+                    <label class="block text-xs text-teal-100 mb-1">Email (optional)</label>
                     <input id="subEmail" type="email" placeholder="name@example.com"
                         class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
                 </div>
                 <div>
-                    <label class="block text-xs text-teal-100 mb-1">الدولة</label>
+                    <label class="block text-xs text-teal-100 mb-1">Country</label>
                     <select id="subCountry" class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3.5 py-2 text-sm text-white outline-none">
-                        <option value="مصر">مصر</option>
-                        <option value="السعودية">السعودية</option>
-                        <option value="الإمارات">الإمارات</option>
-                        <option value="الكويت">الكويت</option>
-                        <option value="قطر">قطر</option>
+                        <option value="United States">United States</option>
+                        <option value="Canada">Canada</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="Australia">Australia</option>
                     </select>
                 </div>
                 <button id="subSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">
-                    حفظ البيانات
+                    Save my details
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- نافذة تسجيل التاجر -->
+    <!-- Merchant signup -->
     <div id="merchantModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="teal-panel w-full max-w-lg rounded-2xl p-6 relative max-h-[90vh] overflow-y-auto">
-            <button onclick="closeMerchantModal()" class="absolute top-4 left-4 text-teal-200/70 hover:text-white">
+            <button onclick="closeMerchantModal()" class="absolute top-4 right-4 text-teal-200/70 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <h3 class="text-lg font-extrabold text-amber-400 mb-1">سجّل متجرك كتاجر</h3>
-            <p class="text-xs text-teal-200/75 mb-4">أدخل بيانات متجرك وسيتم تسجيلها في ورقة التجار مباشرة</p>
+            <h3 class="text-lg font-extrabold text-amber-400 mb-1">List your store</h3>
+            <p class="text-xs text-teal-200/75 mb-4">Tell us about your store and we'll add it to the seller list</p>
 
             <form id="merchantForm" onsubmit="submitMerchant(event)" class="space-y-3">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">اسم التاجر</label>
-                        <input id="merchName" type="text" required placeholder="اسم التاجر"
+                        <label class="block text-xs text-teal-100 mb-1">Your name</label>
+                        <input id="merchName" type="text" required placeholder="Your name"
                             class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">اسم المتجر</label>
-                        <input id="merchStore" type="text" required placeholder="اسم المتجر"
+                        <label class="block text-xs text-teal-100 mb-1">Store name</label>
+                        <input id="merchStore" type="text" required placeholder="Store name"
                             class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">الدولة</label>
+                        <label class="block text-xs text-teal-100 mb-1">Country</label>
                         <select id="merchCountry" class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
-                            <option value="مصر">مصر</option>
-                            <option value="السعودية">السعودية</option>
-                            <option value="الإمارات">الإمارات</option>
+                            <option value="United States">United States</option>
+                            <option value="Canada">Canada</option>
+                            <option value="United Kingdom">United Kingdom</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">المنطقة</label>
-                        <input id="merchArea" type="text" required placeholder="مثال: الشروق - القاهرة"
+                        <label class="block text-xs text-teal-100 mb-1">City and state</label>
+                        <input id="merchArea" type="text" required placeholder="e.g. Brooklyn, NY"
                             class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
                     </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">الواتساب</label>
-                        <input id="merchWhatsapp" type="tel" required placeholder="01012345678"
+                        <label class="block text-xs text-teal-100 mb-1">WhatsApp number</label>
+                        <input id="merchWhatsapp" type="tel" required placeholder="(555) 123-4567"
                             class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">البريد الإلكتروني</label>
+                        <label class="block text-xs text-teal-100 mb-1">Email</label>
                         <input id="merchEmail" type="email" placeholder="store@example.com"
                             class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs text-teal-100 mb-1">القسم</label>
-                    <input id="merchCategory" type="text" required placeholder="مثال: الإلكترونيات / المنزل والحديقة"
+                    <label class="block text-xs text-teal-100 mb-1">Category</label>
+                    <input id="merchCategory" type="text" required placeholder="e.g. Electronics / Home and Garden"
                         class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none">
                 </div>
 
                 <div>
-                    <label class="block text-xs text-teal-100 mb-1">ملاحظات (اختياري)</label>
-                    <textarea id="merchNotes" rows="2" placeholder="أي تفاصيل إضافية..."
+                    <label class="block text-xs text-teal-100 mb-1">Notes (optional)</label>
+                    <textarea id="merchNotes" rows="2" placeholder="Anything else we should know..."
                         class="w-full bg-[#061d22] border border-teal-500/25 focus:border-amber-400 rounded-xl px-3 py-2 text-xs sm:text-sm text-white outline-none"></textarea>
                 </div>
 
                 <button id="merchSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">
-                    إرسال طلب التاجر
+                    Submit store
                 </button>
             </form>
         </div>
     </div>
 
-    <!-- نافذة التقييم -->
+    <!-- Review modal -->
     <div id="reviewModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="teal-panel w-full max-w-md rounded-2xl p-6 relative">
-            <button onclick="closeReviewModal()" class="absolute top-4 left-4 text-teal-200/70 hover:text-white">
+            <button onclick="closeReviewModal()" class="absolute top-4 right-4 text-teal-200/70 hover:text-white">
                 <i class="fa-solid fa-xmark text-lg"></i>
             </button>
-            <h3 class="text-lg font-extrabold text-amber-400 mb-1">تقييم المنتج / المتجر</h3>
+            <h3 class="text-lg font-extrabold text-amber-400 mb-1">Review the product or store</h3>
             <p id="revTargetLabel" class="text-xs text-teal-200/80 mb-4"></p>
 
             <form id="reviewForm" onsubmit="submitReview(event)" class="space-y-3">
@@ -329,50 +326,50 @@
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">تقييم التاجر</label>
+                        <label class="block text-xs text-teal-100 mb-1">Seller rating</label>
                         <select id="revSellerRating" class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                            <option value="5">5 - ممتاز</option>
-                            <option value="4">4 - جيد جداً</option>
-                            <option value="3">3 - متوسط</option>
-                            <option value="2">2 - مقبول</option>
-                            <option value="1">1 - ضعيف</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">تقييم المنتج</label>
+                        <label class="block text-xs text-teal-100 mb-1">Product rating</label>
                         <select id="revProductRating" class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                            <option value="5">5 - ممتاز</option>
-                            <option value="4">4 - جيد جداً</option>
-                            <option value="3">3 - متوسط</option>
-                            <option value="2">2 - مقبول</option>
-                            <option value="1">1 - ضعيف</option>
+                            <option value="5">5 - Excellent</option>
+                            <option value="4">4 - Very good</option>
+                            <option value="3">3 - Average</option>
+                            <option value="2">2 - Fair</option>
+                            <option value="1">1 - Poor</option>
                         </select>
                     </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3">
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">رقم المقيّم</label>
-                        <input id="revPhone" type="tel" required placeholder="01012345678"
+                        <label class="block text-xs text-teal-100 mb-1">Your phone number</label>
+                        <input id="revPhone" type="tel" required placeholder="(555) 123-4567"
                             class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs text-teal-100 mb-1">حالة المشتري</label>
+                        <label class="block text-xs text-teal-100 mb-1">Did you buy it?</label>
                         <select id="revBuyerStatus" class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none">
-                            <option value="مشتري مؤكد">مشتري مؤكد</option>
-                            <option value="زائر">زائر</option>
+                            <option value="مشتري مؤكد">Yes, I bought it</option>
+                            <option value="زائر">No, just browsing</option>
                         </select>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-xs text-teal-100 mb-1">التعليق</label>
-                    <textarea id="revComment" rows="2" placeholder="اكتب تعليقك..."
+                    <label class="block text-xs text-teal-100 mb-1">Comment</label>
+                    <textarea id="revComment" rows="2" placeholder="What did you think?"
                         class="w-full bg-[#061d22] border border-teal-500/25 rounded-xl px-3 py-2 text-xs text-white outline-none"></textarea>
                 </div>
 
                 <button id="revSubmitBtn" type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">
-                    إرسال التقييم
+                    Submit review
                 </button>
             </form>
         </div>
@@ -382,9 +379,9 @@
         const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxhbBc1IxTF5-94-eYMpsbiRnSH8D67fNf1zY4LACzWPrrev311Ij_lv0BwQGlJ3emy/exec";
 
         /* =========================================================
-           إعدادات الإعلانات المتغيرة (AdSense / شبكات إعلانية / عروض)
-           - ضع كود HTML/JS لأي إعلان في html: "..."
-           - أو ضع عرضاً ترويجياً متغيراً لحين تفعيل شبكة الإعلانات
+           Rotating ad slots (AdSense / ad networks / featured offers)
+           - Put HTML/JS for a real ad in html: "..."
+           - Or keep the promo card until an ad network is active
            ========================================================= */
         const ADS_CONFIG = {
             enabled: true,
@@ -394,10 +391,10 @@
                     html: `
                         <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 px-3 py-1.5 text-xs">
                             <div class="flex items-center gap-2 text-teal-100">
-                                <span class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-md font-bold text-[10px]">إعلان متغير #1</span>
-                                <span>مساحة إعلانية أفقية جاهزة لـ Google AdSense أو عروض المتاجر المميزة</span>
+                                <span class="bg-amber-500/20 text-amber-300 border border-amber-400/30 px-2 py-0.5 rounded-md font-bold text-[10px]">SPONSORED</span>
+                                <span>Banner space for Google AdSense or featured store offers</span>
                             </div>
-                            <button onclick="openMerchantModal()" class="text-amber-400 hover:text-amber-300 font-bold underline shrink-0">أعلن هنا</button>
+                            <button onclick="openMerchantModal()" class="text-amber-400 hover:text-amber-300 font-bold underline shrink-0">Advertise here</button>
                         </div>
                     `
                 },
@@ -405,38 +402,40 @@
                     html: `
                         <div class="w-full flex flex-col sm:flex-row items-center justify-between gap-2 px-3 py-1.5 text-xs">
                             <div class="flex items-center gap-2 text-teal-100">
-                                <span class="bg-teal-400/20 text-teal-200 border border-teal-400/30 px-2 py-0.5 rounded-md font-bold text-[10px]">إعلان متغير #2</span>
-                                <span>تبدّل تلقائي هادئ للإعلانات لزيادة الظهور دون إزعاج الزائر أثناء التصفح</span>
+                                <span class="bg-teal-400/20 text-teal-200 border border-teal-400/30 px-2 py-0.5 rounded-md font-bold text-[10px]">AD SPACE</span>
+                                <span>Rotates quietly between ads so it never gets in the way of browsing</span>
                             </div>
-                            <a href="#topAdSlot" class="text-teal-300 hover:text-teal-200 font-bold shrink-0">عروض اليوم</a>
+                            <a href="#topAdSlot" class="text-teal-300 hover:text-teal-200 font-bold shrink-0">Today's deals</a>
                         </div>
                     `
                 }
             ],
             cardAds: [
                 {
-                    badge: "إعلان راعي",
-                    title: "اعرض منتجاتك أمام المتسوقين مباشرة",
-                    subtitle: "تواصل فوري عبر واتساب بدون عمولات معقدة",
-                    ctaText: "سجّل متجرك الآن",
+                    badge: "Sponsored",
+                    title: "Put your products in front of shoppers",
+                    subtitle: "Instant WhatsApp contact, no complicated fees",
+                    ctaText: "List your store",
                     action: "merchant"
                 },
                 {
-                    badge: "مساحة إعلانية",
-                    title: "مكان مخصص لإعلانات الشبكات أو العروض الخاصة",
-                    subtitle: "يندمج بهدوء وسط المنتجات بنفس طابع المنصة",
-                    ctaText: "تصفح العروض",
+                    badge: "Ad space",
+                    title: "Reserved for network ads or special offers",
+                    subtitle: "Blends into the product grid with the same look and feel",
+                    ctaText: "Browse deals",
                     action: "top"
                 }
             ]
         };
+
+        const DEFAULT_COUNTRY = "United States";
 
         let productsData = [];
         let selectedStore = "";
         let selectedCategory = "";
         let currentAdIndex = 0;
 
-        document.addEventListener("DOMContentLoaded", () => {
+        function init() {
             syncUserLabel();
             renderRotatingAds();
             if (ADS_CONFIG.enabled && ADS_CONFIG.bannerAds.length > 1) {
@@ -449,7 +448,13 @@
                 }, (ADS_CONFIG.rotateEverySeconds || 12) * 1000);
             }
             loadProducts();
-        });
+        }
+
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", init);
+        } else {
+            init();
+        }
 
         function renderRotatingAds() {
             const topSlot = document.getElementById("topAdSlot");
@@ -537,18 +542,40 @@
                 const data = await res.json();
 
                 if (!data.ok) {
-                    throw new Error(data.error || "فشل قراءة المنتجات من الشيت");
+                    throw new Error(data.error || "Could not read the products from the sheet");
                 }
 
                 productsData = Array.isArray(data.products) ? data.products : [];
                 buildStoresAndCategories(productsData);
+                buildCountryFilter(productsData);
                 applyFilters();
             } catch (err) {
-                errorText.textContent = "حدث خطأ أثناء تحميل المنتجات: " + (err.message || "يرجى المحاولة مرة أخرى");
+                errorText.textContent = "Something went wrong loading the products. " + friendlyError(err);
                 errorBox.classList.remove("hidden");
-                document.getElementById("productsCount").textContent = "0 منتج متاح";
+                document.getElementById("productsCount").textContent = "0 products";
             } finally {
                 loadingBox.classList.add("hidden");
+            }
+        }
+
+        function buildCountryFilter(items) {
+            const sel = document.getElementById("countryFilter");
+            const previous = sel.value;
+            let countries = [...new Set(items.map(i => String(i.country || "").trim()).filter(Boolean))].sort();
+            if (!countries.length) {
+                countries = [DEFAULT_COUNTRY];
+            }
+
+            sel.innerHTML = `<option value="" class="bg-[#072227]">All countries</option>` +
+                countries.map(c => `<option value="${escapeAttr(c)}" class="bg-[#072227]">${escapeHtml(c)}</option>`).join("");
+
+            const usMatch = countries.find(c => /^(us|u\.s\.?|usa|u\.s\.a\.?|united states.*)$/i.test(c));
+            if (previous && countries.includes(previous)) {
+                sel.value = previous;
+            } else if (usMatch) {
+                sel.value = usMatch;
+            } else {
+                sel.value = "";
             }
         }
 
@@ -557,14 +584,14 @@
             const cats = [...new Set(items.map(i => String(i.category || "").trim()).filter(Boolean))];
 
             const storesBar = document.getElementById("storesBar");
-            storesBar.innerHTML = `<button data-store="" onclick="selectStore('')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${selectedStore === "" ? "bg-amber-500 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">كل المتاجر</button>`;
+            storesBar.innerHTML = `<button data-store="" onclick="selectStore('')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${selectedStore === "" ? "bg-amber-500 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">All stores</button>`;
             stores.forEach(st => {
                 const active = selectedStore === st;
                 storesBar.innerHTML += `<button data-store="${escapeAttr(st)}" onclick="selectStore('${escapeJs(st)}')" class="store-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-amber-500 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">${escapeHtml(st)}</button>`;
             });
 
             const catsBar = document.getElementById("categoriesBar");
-            catsBar.innerHTML = `<button data-cat="" onclick="selectCategory('')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${selectedCategory === "" ? "bg-teal-400 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">كل الأقسام</button>`;
+            catsBar.innerHTML = `<button data-cat="" onclick="selectCategory('')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${selectedCategory === "" ? "bg-teal-400 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">All categories</button>`;
             cats.forEach(c => {
                 const active = selectedCategory === c;
                 catsBar.innerHTML += `<button data-cat="${escapeAttr(c)}" onclick="selectCategory('${escapeJs(c)}')" class="cat-btn px-3.5 py-1.5 rounded-xl text-xs font-bold shrink-0 ${active ? "bg-teal-400 text-slate-950" : "bg-[#061d22] text-teal-100 border border-teal-500/20"}">${escapeHtml(c)}</button>`;
@@ -614,9 +641,25 @@
                 list.sort((a, b) => Number(b.price || 0) - Number(a.price || 0));
             }
 
-            document.getElementById("sectionHeading").textContent = country ? `العروض - (${country})` : "العروض";
-            document.getElementById("productsCount").textContent = `${list.length} منتج متاح`;
+            document.getElementById("sectionHeading").textContent = country ? `Deals in ${country}` : "Deals";
+            document.getElementById("productsCount").textContent = list.length === 1 ? "1 product" : `${list.length} products`;
             renderCards(list);
+        }
+
+        function formatPrice(value, currency) {
+            const raw = String(value ?? "").trim();
+            if (!raw) return "";
+            const cur = String(currency || "").trim();
+            const isUsd = !cur || /^(usd|us\$|\$|dollars?)$/i.test(cur);
+            const num = Number(raw.replace(/[^0-9.]/g, ""));
+            if (!isFinite(num) || raw.replace(/[^0-9.]/g, "") === "") {
+                return isUsd ? "$" + raw : raw + " " + cur;
+            }
+            const shown = num.toLocaleString("en-US", {
+                minimumFractionDigits: Number.isInteger(num) ? 0 : 2,
+                maximumFractionDigits: 2
+            });
+            return isUsd ? "$" + shown : shown + " " + cur;
         }
 
         function renderCards(items) {
@@ -634,14 +677,14 @@
 
             items.forEach((p, index) => {
                 const img = p.image && String(p.image).startsWith("http") ? p.image : fallbackImg;
-                const price = p.price ? `${escapeHtml(p.price)} ${escapeHtml(p.currency || "ج.م")}` : "";
+                const price = formatPrice(p.price, p.currency);
                 const oldPrice = p.old_price && Number(p.old_price) > Number(p.price)
-                    ? `<span class="text-xs text-teal-200/50 line-through">${escapeHtml(p.old_price)} ${escapeHtml(p.currency || "ج.م")}</span>`
+                    ? `<span class="text-xs text-teal-200/50 line-through">${escapeHtml(formatPrice(p.old_price, p.currency))}</span>`
                     : "";
 
                 const cleanPhone = String(p.whatsapp || "").replace(/[^\d]/g, "");
                 const waUrl = cleanPhone
-                    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`مرحباً ${p.store || ""}، أستفسر عن: ${p.title || ""}`)}`
+                    ? `https://wa.me/${cleanPhone}?text=${encodeURIComponent(`Hi ${p.store || ""}, I'm interested in: ${p.title || ""}`)}`
                     : "";
 
                 const card = document.createElement("div");
@@ -649,19 +692,19 @@
                 card.innerHTML = `
                     <div class="relative h-52 bg-[#051b1f] overflow-hidden">
                         <img src="${escapeAttr(img)}" alt="${escapeAttr(p.title || "")}" class="w-full h-full object-cover" onerror="this.src='${fallbackImg}'">
-                        ${p.badge ? `<span class="absolute top-2.5 right-2.5 bg-amber-500 text-slate-950 font-extrabold text-[11px] px-2.5 py-1 rounded-lg">${escapeHtml(p.badge)}</span>` : ""}
-                        ${p.country ? `<span class="absolute bottom-2.5 right-2.5 bg-black/70 text-teal-100 text-[11px] px-2.5 py-0.5 rounded-md">${escapeHtml(p.country)}</span>` : ""}
+                        ${p.badge ? `<span class="absolute top-2.5 right-2.5 max-w-[70%] truncate bg-amber-500 text-slate-950 font-extrabold text-[11px] px-2.5 py-1 rounded-lg">${escapeHtml(p.badge)}</span>` : ""}
+                        ${p.country ? `<span class="absolute bottom-2.5 right-2.5 max-w-[85%] truncate bg-black/70 text-teal-100 text-[11px] px-2.5 py-0.5 rounded-md">${escapeHtml(p.country)}</span>` : ""}
                     </div>
 
                     <div class="p-4 flex flex-col flex-grow">
-                        <div class="flex items-center justify-between text-xs text-teal-300/85 mb-1.5">
-                            <span class="font-bold truncate">${escapeHtml(p.store || "متجر")}</span>
-                            <span class="text-[11px] text-teal-200/65 truncate">${escapeHtml(p.area || "")}</span>
+                        <div class="flex items-center justify-between gap-2 text-xs text-teal-300/85 mb-1.5">
+                            <span class="font-bold truncate min-w-0 max-w-[60%]">${escapeHtml(p.store || "Store")}</span>
+                            <span class="text-[11px] text-teal-200/65 truncate min-w-0 text-right">${escapeHtml(p.area || "")}</span>
                         </div>
 
-                        <h3 class="text-sm font-bold text-white line-clamp-2 mb-3 min-h-[40px]">${escapeHtml(p.title || "منتج")}</h3>
+                        <h3 class="text-sm font-bold text-white line-clamp-2 mb-3 min-h-[40px] leading-snug">${escapeHtml(p.title || "Product")}</h3>
 
-                        <div class="flex items-baseline gap-2 mb-3">
+                        <div class="flex items-baseline flex-wrap gap-x-2 gap-y-1 mb-3">
                             <span class="text-base font-extrabold text-amber-400">${price}</span>
                             ${oldPrice}
                         </div>
@@ -669,18 +712,18 @@
                         <div class="mt-auto space-y-2 pt-2 border-t border-teal-500/15">
                             ${p.link ? `
                                 <a href="${escapeAttr(p.link)}" target="_blank" rel="noopener" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
-                                    <span>فتح العرض</span>
+                                    <span>View deal</span>
                                     <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
                                 </a>
                             ` : waUrl ? `
                                 <a href="${escapeAttr(waUrl)}" target="_blank" rel="noopener" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
                                     <i class="fa-brands fa-whatsapp text-sm"></i>
-                                    <span>تواصل واتساب</span>
+                                    <span>Chat on WhatsApp</span>
                                 </a>
                             ` : ""}
 
                             <button onclick="openReviewModal('${escapeJs(p.store || "")}', '${escapeJs(p.id || "")}', '${escapeJs(p.title || "")}')" class="w-full bg-[#061d22] hover:bg-teal-900/70 text-teal-100 border border-teal-500/20 text-xs py-1.5 rounded-xl transition">
-                                تقييم المنتج / المتجر
+                                Review product or store
                             </button>
                         </div>
                     </div>
@@ -704,7 +747,7 @@
             e.preventDefault();
             const btn = document.getElementById("subSubmitBtn");
             btn.disabled = true;
-            btn.textContent = "جاري الحفظ...";
+            btn.textContent = "Saving...";
 
             const payload = {
                 type: "subscriber",
@@ -716,17 +759,17 @@
 
             try {
                 const res = await postToSheet(payload);
-                if (res && res.ok === false) throw new Error(res.error || "تعذر الحفظ");
+                if (res && res.ok === false) throw new Error(res.error || "");
                 localStorage.setItem("markatooo_sub", JSON.stringify({ name: payload["الاسم"], phone: payload["رقم_الهاتف"] }));
                 syncUserLabel();
-                alert(res.message || "تم تسجيل بياناتك في ورقة المشترين بنجاح");
+                alert("You're on the list. We'll send new deals as they land.");
                 closeSubscriberModal();
                 document.getElementById("subscriberForm").reset();
             } catch (err) {
-                alert("حدث خطأ أثناء الإرسال: " + err.message);
+                alert(friendlyError(err));
             } finally {
                 btn.disabled = false;
-                btn.textContent = "حفظ البيانات";
+                btn.textContent = "Save my details";
             }
         }
 
@@ -741,7 +784,7 @@
             e.preventDefault();
             const btn = document.getElementById("merchSubmitBtn");
             btn.disabled = true;
-            btn.textContent = "جاري الإرسال...";
+            btn.textContent = "Sending...";
 
             const payload = {
                 type: "merchant",
@@ -758,15 +801,15 @@
 
             try {
                 const res = await postToSheet(payload);
-                if (res && res.ok === false) throw new Error(res.error || "تعذر تسجيل التاجر");
-                alert(res.message || "تم تسجيل بياناتك في ورقة التجار بنجاح");
+                if (res && res.ok === false) throw new Error(res.error || "");
+                alert("Thanks — your store is in. We'll review it and reach out on WhatsApp.");
                 closeMerchantModal();
                 document.getElementById("merchantForm").reset();
             } catch (err) {
-                alert("حدث خطأ أثناء الإرسال: " + err.message);
+                alert(friendlyError(err));
             } finally {
                 btn.disabled = false;
-                btn.textContent = "إرسال طلب التاجر";
+                btn.textContent = "Submit store";
             }
         }
 
@@ -774,7 +817,7 @@
             document.getElementById("revStore").value = store;
             document.getElementById("revProdId").value = prodId;
             document.getElementById("revProdTitle").value = prodTitle;
-            document.getElementById("revTargetLabel").textContent = `${prodTitle} — ${store}`;
+            document.getElementById("revTargetLabel").textContent = `${prodTitle} at ${store}`;
             document.getElementById("reviewModal").classList.remove("hidden");
         }
         function closeReviewModal() {
@@ -785,7 +828,7 @@
             e.preventDefault();
             const btn = document.getElementById("revSubmitBtn");
             btn.disabled = true;
-            btn.textContent = "جاري الإرسال...";
+            btn.textContent = "Sending...";
 
             const payload = {
                 type: "review",
@@ -801,16 +844,24 @@
 
             try {
                 const res = await postToSheet(payload);
-                if (res && res.ok === false) throw new Error(res.error || "تعذر حفظ التقييم");
-                alert(res.message || "تم حفظ تقييمك في ورقة التقييمات بنجاح");
+                if (res && res.ok === false) throw new Error(res.error || "");
+                alert("Thanks — your review is saved.");
                 closeReviewModal();
                 document.getElementById("reviewForm").reset();
             } catch (err) {
-                alert("حدث خطأ أثناء الإرسال: " + err.message);
+                alert(friendlyError(err));
             } finally {
                 btn.disabled = false;
-                btn.textContent = "إرسال التقييم";
+                btn.textContent = "Submit review";
             }
+        }
+
+        function friendlyError(err) {
+            const msg = String((err && err.message) || "").trim();
+            if (!msg || /[\u0600-\u06FF]/.test(msg)) {
+                return "Something went wrong. Please try again.";
+            }
+            return msg;
         }
 
         function escapeHtml(str) {
