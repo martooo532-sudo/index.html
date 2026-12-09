@@ -112,28 +112,22 @@
                 <section>
                     <h3 class="text-base font-bold text-teal-50 mb-1.5">2. What we collect when you fill in a form</h3>
                     <ul class="list-disc pl-5 space-y-2">
-                        <li><strong class="text-teal-50">Deal alerts (the Sign up button):</strong> your name, phone number, email if you choose to give one, and your country.</li>
+                        <li><strong class="text-teal-50">Deal alerts (the Sign up button):</strong> your name, phone number, email if you choose to give one, your country and your preferred language.</li>
                         <li><strong class="text-teal-50">Store signup (the Add your store button):</strong> your name, store name, country, city and state, WhatsApp number, email if you choose to give one, category, and any notes you add.</li>
                         <li><strong class="text-teal-50">Reviews:</strong> the store and product you review, your phone number, whether you bought, your two ratings and your comment.</li>
                     </ul>
-                    <p class="mt-2">These go to a Google Sheet we keep. Your browser also saves the name and phone from the deal alert form on your own device, so the site can greet you next time.</p>
+                    <p class="mt-2">The store sign-up is a separate, longer form kept in its own sheet, used only to review and list a store. These go to a Google Sheet we keep. Your browser also saves the name and phone from the deal alert form on your own device, so the site can greet you next time.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">3. What we measure about visits</h3>
-                    <p><strong class="text-teal-50">The visit counter (everyone).</strong> Every page load adds one to a counter kept in our own Google Sheet. The sheet holds one row per day with the date and the number of visits, nothing else. No name, no phone, no email, no IP address, no device details.</p>
-                    <p class="mt-2"><strong class="text-teal-50">The visitor log (only if you press "أوافق").</strong> If you accept, we also keep a row for that visit: the date and time, the page, the product you opened, the type of device (phone or computer), and where you came from (direct, WhatsApp, Facebook, TikTok, Instagram, or another site, including a tag we put on a link we shared such as <span class="text-teal-50">utm_source=tiktok</span>). We store the sentence you agreed to and the moment you agreed. We do not store your name, your phone number, your email address or your IP address. If you press "لا أوافق", no row is written at all.</p>
-                    <p class="mt-2">Country is a column in the sheet that stays empty for now: our page does not ask any outside service where you are.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">3. What we count about visits</h3>
+                    <p>Every visit adds one to a counter kept in our own Google Sheet: one row per day with the date and the number of visits, and one row per page per day with how many times that page was opened. We also keep a small random number for each browser, made by the page itself the first time you visit and kept in your browser's local storage, so repeat visits can be recognised as the same anonymous visitor. That number is random, it is not linked to you, and it never changes for that browser.</p>
+                    <p class="mt-2">If you arrive from a link we shared, we record which platform sent you (Facebook, TikTok, Instagram, WhatsApp, or direct) from a tag on the link. We do not store your name, phone number, email address or IP address in this log, and we do not use it to identify anyone. If you later fill in the deal alerts form, the anonymous number from your browser is saved with that entry so we can see which channel brought you.</p>
                 </section>
 
                 <section>
-                    <h3 class="text-base font-bold text-teal-50 mb-1.5">4. Cookies and similar technologies</h3>
-                    <p>The site sets no advertising or analytics cookies today, and it loads no third-party tracking script. It saves two small values in your own browser's local storage, on your device only:</p>
-                    <ul class="list-disc pl-5 space-y-2">
-                        <li><span class="text-teal-50">mk_visit_day</span> - today's date, so one browser is not counted as a new visit every time you refresh.</li>
-                        <li><span class="text-teal-50">mk_consent_v1</span> - your answer to the banner, the sentence you agreed to, and when you answered, so we do not ask again on every page.</li>
-                    </ul>
-                    <p class="mt-2">The banner appears the first time you visit. Accepting and declining are equally easy, and nothing optional is written before you decide. You can clear both values by clearing your browser's site data, and the banner will ask again.</p>
+                    <h3 class="text-base font-bold text-teal-50 mb-1.5">4. Cookies and local storage</h3>
+                    <p>The site sets no advertising or analytics cookies and loads no third-party tracking script. It saves one value in your browser's local storage, on your device only: <span class="text-teal-50">mk_visitor_id</span>, the random visitor number described above. It also remembers the name and phone you typed in the deal alerts form, so the page can greet you next time. You can clear both by clearing your browser's site data.</p>
                 </section>
 
                 <section>
@@ -144,22 +138,22 @@
                 <section>
                     <h3 class="text-base font-bold text-teal-50 mb-1.5">6. The phone numbers from our forms, and the alerts you ask for</h3>
                     <p>We use the phone number you give us to send you the deal messages you asked for, and to answer you on WhatsApp. We do not sell your details, and we do not upload them to an advertising platform. Every deal message tells you how to stop, and you can stop at any time by replying STOP or by messaging us on WhatsApp. If we ever want to use your details to reach you with ads somewhere else, we will ask you first and this page will say so before it happens.</p>
-                    <p class="mt-2"><strong class="text-teal-50">New-product alerts (optional, your choice):</strong> in the same banner you can ask us to tell you when new products arrive. You pick the channel yourself - WhatsApp, Facebook/Messenger or email - and you type the contact yourself. Nothing is saved until you press "سجلني", and what we keep is only the channel, the contact you typed, where you came from, the sentence you agreed to and the date. Every alert we send tells you how to stop. To stop, write the word "إلغاء" on the same channel, or message us on WhatsApp, and we delete that contact from the list.</p>
+                    <p class="mt-2">The deal alerts form on the page says, in English, what the details are used for before you send it. Every message we send tells you how to stop, and you can stop at any time by replying STOP or by messaging us on WhatsApp.</p>
                 </section>
 
                 <section>
                     <h3 class="text-base font-bold text-teal-50 mb-1.5">7. Who processes it for us</h3>
-                    <p>Our forms, the visit counter, the visitor log and the alert list are all stored in Google Sheets, through a Google Apps Script web app we run ourselves. The site is hosted by GitHub Pages. We do not use Google Analytics or an advertising network today. Our pages also load styling, icons and fonts from Tailwind CDN, Cloudflare and Google Fonts, and product photos from the retailer hosting each image; each of those receives your IP address as part of serving the file. Clicking View deal takes you to Temu, Walmart or another retailer, where that retailer's own privacy policy applies to your order. Clicking a WhatsApp button opens WhatsApp, which is run by Meta.</p>
+                    <p>Our forms and the visit counts are stored in Google Sheets, through a Google Apps Script web app we run ourselves. The site is hosted by GitHub Pages. We do not use Google Analytics or an advertising network today. Our pages also load styling, icons and fonts from Tailwind CDN, Cloudflare and Google Fonts, and product photos from the retailer hosting each image; each of those receives your IP address as part of serving the file. Clicking View deal takes you to Temu, Walmart or another retailer, where that retailer's own privacy policy applies to your order. Clicking a WhatsApp button opens WhatsApp, which is run by Meta.</p>
                 </section>
 
                 <section>
                     <h3 class="text-base font-bold text-teal-50 mb-1.5">8. How long we keep it</h3>
-                    <p>Form entries stay in the sheet until you ask us to remove them. Visitor-log rows are deleted after 12 months. Alert contacts stay until you write "إلغاء" or ask us to remove them.</p>
+                    <p>Form entries stay in the sheet until you ask us to remove them. Visit counts are kept as totals and per-page rows are deleted after 12 months.</p>
                 </section>
 
                 <section>
                     <h3 class="text-base font-bold text-teal-50 mb-1.5">9. Your choices</h3>
-                    <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it. You can refuse the visitor log and still use the site, and you can stop the alerts at any time. We do not sell personal information. Message us on WhatsApp at <strong class="text-teal-50">+20 109 014 7146</strong> from the number you used and tell us what you want; we will act on it and confirm back to you.</p>
+                    <p>You can ask us what we hold about you, ask us to correct it, or ask us to delete it. You can stop the alerts at any time, and you can clear the anonymous visitor number from your browser whenever you like. We do not sell personal information. Message us on WhatsApp at <strong class="text-teal-50">+20 109 014 7146</strong> from the number you used and tell us what you want; we will act on it and confirm back to you.</p>
                 </section>
 
                 <section>
