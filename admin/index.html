@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة التحكم | Markatooo</title>
+<link rel="manifest" href="/admin/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/admin/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/admin/icon-192.png">
+<meta name="theme-color" content="#072227">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="لوحة التحكم">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg-main: #072227;
+    --bg-card: #0c3138;
+    --accent-gold: #f59e0b;
+    --accent-teal: #2dd4bf;
+    --text: #f1f5f9;
+    --muted: #9fb6bb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 20px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(circle at top right, #0e3d46 0%, #072227 55%, #041518 100%);
+    background-attachment: fixed;
+    color: var(--text);
+  }
+  .card {
+    width: 100%;
+    max-width: 380px;
+    text-align: center;
+    background: rgba(12, 49, 56, 0.88);
+    border: 1px solid rgba(45, 212, 191, 0.18);
+    border-radius: 20px;
+    padding: 32px 24px 26px;
+    backdrop-filter: blur(10px);
+  }
+  .icon {
+    width: 96px;
+    height: 96px;
+    border-radius: 22px;
+    display: block;
+    margin: 0 auto 18px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 6px;
+    letter-spacing: 0.2px;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 24px;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: var(--accent-gold);
+    color: #20160a;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px); }
+  .hint {
+    margin: 18px 0 0;
+    font-size: 12px;
+    line-height: 1.7;
+    color: var(--muted);
+  }
+  .hint strong { color: var(--accent-teal); font-weight: 600; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img class="icon" src="/admin/icon-192.png" alt="لوحة التحكم">
+    <h1>لوحة التحكم</h1>
+    <p class="sub">Markatooo owner panel &middot; خاصة بالمالك</p>
+    <a class="btn" id="open" href="https://script.google.com/macros/s/AKfycbzp8s7_aEpNKIOmBvAS9zrrQYrQYe54pWfA3pAQyFOwEILQH7lHhQ99BExmpNp7UYf_/exec">فتح اللوحة &middot; Open panel</a>
+    <p class="hint">أضف هذه الصفحة إلى الشاشة الرئيسية <strong>من هذه الصفحة نفسها</strong>، وسيُفتح باب اللوحة مباشرة من الأيقونة.<br>Add this page to your home screen from this page, and the icon will open the panel directly.</p>
+  </main>
+  <script>
+    (function () {
+      var panel = "https://script.google.com/macros/s/AKfycbzp8s7_aEpNKIOmBvAS9zrrQYrQYe54pWfA3pAQyFOwEILQH7lHhQ99BExmpNp7UYf_/exec";
+      var standalone = false;
+      try {
+        standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+      } catch (e) {}
+      if (standalone) {
+        window.location.replace(panel);
+      }
+    })();
+  </script>
+</body>
+</html>
