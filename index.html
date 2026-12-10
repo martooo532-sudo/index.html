@@ -341,6 +341,20 @@
         </div>
     </div>
 
+    <!-- Reviews modal: what visitors wrote about one product -->
+    <div id="reviewsModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="teal-panel w-full max-w-lg rounded-2xl p-6 relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeReviewsModal()" class="absolute top-4 right-4 text-teal-200/70 hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <h3 class="text-lg font-extrabold text-amber-400 mb-1">Reviews</h3>
+            <p id="revListTitle" class="text-xs text-teal-200/80 mb-3"></p>
+            <div id="revListSummary" class="flex items-center gap-2 mb-4"></div>
+            <div id="revListBody" class="space-y-3"></div>
+            <button id="revListWriteBtn" type="button" class="mt-5 w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">Write a review</button>
+        </div>
+    </div>
+
     <!-- Review modal -->
     <div id="reviewModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="teal-panel w-full max-w-md rounded-2xl p-6 relative">
@@ -732,6 +746,7 @@
                 buildCountryFilter(productsData);
                 grid.innerHTML = "";
                 applyFilters();
+                loadReviews().then(() => { if (productsData.length) applyFilters(); });
             } catch (err) {
                 console.warn("Product load failed:", err);
                 errorText.textContent = "The store could not load right now. Check your connection and try again.";
@@ -849,6 +864,81 @@
             return isUsd ? "$" + shown : shown + " " + cur;
         }
 
+        /* =========================================================
+           Product reviews
+           - Read back from the sheet through the Apps Script
+           - Nothing is shown until a real review exists for that product
+           ========================================================= */
+        let reviewsByProduct = {};
+
+        function reviewKey(id) {
+            return String(id ?? "").trim();
+        }
+
+        async function loadReviews() {
+            try {
+                const res = await fetchWithTimeout(`${WEB_APP_URL}?action=reviews&t=${Date.now()}`, 10000);
+                if (!res.ok) return;
+                const data = await res.json();
+                if (!data || data.ok !== true || !Array.isArray(data.reviews)) return;
+                const map = {};
+                data.reviews.forEach(r => {
+                    const key = reviewKey(r.product_id);
+                    const rating = Number(r.product_rating);
+                    if (!key || !isFinite(rating) || rating < 1) return;
+                    const bucket = map[key] || (map[key] = { sum: 0, count: 0, items: [] });
+                    bucket.sum += rating;
+                    bucket.count += 1;
+                    bucket.items.push({
+                        rating: rating,
+                        comment: String(r.comment || "").trim(),
+                        buyer: String(r.buyer_status || ""),
+                        date: String(r.date || "")
+                    });
+                });
+                Object.keys(map).forEach(k => { map[k].avg = map[k].sum / map[k].count; });
+                reviewsByProduct = map;
+            } catch (_) {}
+        }
+
+        function starRow(rating, cls) {
+            const rounded = Math.round(Number(rating) || 0);
+            let out = "";
+            for (let i = 1; i <= 5; i++) {
+                out += `<i class="fa-solid fa-star${i <= rounded ? "" : " opacity-25"}"></i>`;
+            }
+            return `<span class="${cls || "text-amber-400 text-[11px] tracking-tight"}">${out}</span>`;
+        }
+
+        function openReviewsModal(pid, title) {
+            const key = reviewKey(pid);
+            const rev = reviewsByProduct[key];
+            if (!rev || !rev.count) return;
+            document.getElementById("revListTitle").textContent = title || "";
+            document.getElementById("revListSummary").innerHTML =
+                `${starRow(rev.avg, "text-amber-400 text-sm")}<span class="text-sm font-extrabold text-white">${rev.avg.toFixed(1)}</span>` +
+                `<span class="text-xs text-teal-200/70">${rev.count === 1 ? "1 review" : rev.count + " reviews"}</span>`;
+            document.getElementById("revListBody").innerHTML = rev.items.slice().reverse().map(item => `
+                <div class="border border-teal-500/20 rounded-xl p-3 bg-[#061d22]">
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                        ${starRow(item.rating)}
+                        ${item.buyer === "confirmed_buyer" ? `<span class="text-[10px] font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-400/30 px-2 py-0.5 rounded-md">Bought it</span>` : ""}
+                    </div>
+                    ${item.comment ? `<p class="text-xs text-teal-100/90 leading-relaxed">${escapeHtml(item.comment)}</p>` : `<p class="text-xs text-teal-200/50">No comment left.</p>`}
+                    ${item.date ? `<p class="text-[10px] text-teal-200/45 mt-1">${escapeHtml(item.date)}</p>` : ""}
+                </div>`).join("");
+            const match = (productsData || []).find(p => reviewKey(p.id) === key);
+            document.getElementById("revListWriteBtn").onclick = () => {
+                closeReviewsModal();
+                openReviewModal((match && match.store) || "", key, title || "");
+            };
+            document.getElementById("reviewsModal").classList.remove("hidden");
+        }
+
+        function closeReviewsModal() {
+            document.getElementById("reviewsModal").classList.add("hidden");
+        }
+
         function renderCards(items) {
             const grid = document.getElementById("productsGrid");
             const emptyBox = document.getElementById("emptyBox");
@@ -904,6 +994,12 @@
                             <span class="text-base font-extrabold text-amber-400">${price}</span>
                             ${oldPrice}
                         </div>
+
+                        ${(() => {
+                            const rev = reviewsByProduct[reviewKey(p.id)];
+                            if (!rev || !rev.count) return "";
+                            return `<button onclick="openReviewsModal('${escapeJs(reviewKey(p.id))}', '${escapeJs(p.title || "")}')" title="Read reviews" class="flex items-center gap-1.5 mb-3 -mt-1 text-left hover:opacity-80 transition">${starRow(rev.avg)}<span class="text-[11px] font-bold text-teal-100">${rev.avg.toFixed(1)}</span><span class="text-[11px] text-teal-200/60">(${rev.count})</span></button>`;
+                        })()}
 
                         <div class="mt-auto space-y-2 pt-2 border-t border-teal-500/15">
                             ${p.link ? `
@@ -1046,6 +1142,7 @@
                 alert("Thanks — your review is saved.");
                 closeReviewModal();
                 document.getElementById("reviewForm").reset();
+                loadReviews().then(() => { if (productsData.length) applyFilters(); });
             } catch (err) {
                 alert(friendlyError(err));
             } finally {
