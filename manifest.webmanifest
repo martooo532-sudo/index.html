@@ -1,0 +1,18 @@
+{
+  "id": "/",
+  "name": "Markatooo | Deals from independent stores",
+  "short_name": "Markatooo",
+  "description": "Deals from independent stores. Message sellers directly.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#072227",
+  "theme_color": "#072227",
+  "lang": "en",
+  "dir": "ltr",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
