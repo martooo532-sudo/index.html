@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Share the store | Markatooo</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#072227">
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg-card:#0c3138; --gold:#f59e0b; --teal:#2dd4bf; --text:#f1f5f9; --muted:#9fb6bb; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; padding:40px 20px 60px;
+         font-family:'Inter',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+         background:radial-gradient(circle at top right,#0e3d46 0%,#072227 55%,#041518 100%);
+         background-attachment:fixed; color:var(--text); }
+  .wrap { max-width:680px; margin:0 auto; }
+  h1 { font-size:24px; margin:0 0 6px; }
+  .sub { color:var(--muted); font-size:14px; margin:0 0 26px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1px; color:var(--teal); margin:30px 0 10px; font-weight:600; }
+  .linkbox { display:flex; gap:8px; align-items:stretch; }
+  .linkbox input {
+    flex:1 1 auto; min-width:0; background:var(--bg-card); color:var(--text);
+    border:1px solid rgba(45,212,191,.3); border-radius:12px; padding:14px 14px; font-size:15px;
+  }
+  button, .btn {
+    background:var(--gold); color:#20160a; font-weight:700; font-size:14px;
+    border:0; border-radius:12px; padding:14px 18px; cursor:pointer; text-decoration:none;
+    display:inline-block; white-space:nowrap;
+  }
+  .row { display:flex; align-items:center; gap:14px; background:rgba(12,49,56,.88);
+         border:1px solid rgba(45,212,191,.18); border-radius:14px; padding:14px 16px;
+         margin-bottom:10px; text-decoration:none; color:var(--text); }
+  .row img { width:44px; height:44px; border-radius:11px; }
+  .row .meta { flex:1 1 auto; }
+  .row .name { font-weight:600; font-size:15px; }
+  .row .note { color:var(--muted); font-size:12px; margin-top:2px; }
+  ol { color:var(--muted); font-size:13px; line-height:1.9; padding-inline-start:20px; }
+  .ok { color:var(--teal); font-size:13px; height:18px; margin-top:8px; }
+  p.tip { color:var(--muted); font-size:13px; line-height:1.8; margin-top:22px; }
+  a { color:var(--teal); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Share the store</h1>
+  <p class="sub">Send this link to anyone. They open it, install it, tap the icon, and the store opens.</p>
+
+  <h2>The link to paste</h2>
+  <div class="linkbox">
+    <input id="storeLink" value="https://martooo532-sudo.github.io/" readonly>
+    <button id="copyBtn" type="button">Copy</button>
+  </div>
+  <div class="ok" id="copied"></div>
+
+  <h2>Or forward the file</h2>
+  <a class="row" href="/share/markatooo.html" download="Markatooo.html">
+    <img src="/icon-192.png" alt="">
+    <span class="meta"><span class="name">Markatooo.html</span><span class="note">One small file. Tap it in a chat and the store opens.</span></span>
+    <span class="btn">Download</span>
+  </a>
+
+  <h2>What the other person taps</h2>
+  <ol>
+    <li>They open the link (or tap the file) and the store page appears.</li>
+    <li><strong>Android Chrome:</strong> a bar appears at the bottom saying "Add Markatooo to Home screen", or the ⋮ menu has <em>Install app</em>. They tap it.</li>
+    <li><strong>iPhone Safari:</strong> they tap the Share button, then <em>Add to Home Screen</em>, then <em>Add</em>.</li>
+    <li>The icon named <strong>المتجر</strong> appears on their home screen. Tapping it opens the store full screen.</li>
+  </ol>
+
+  <p class="tip">Nothing to sign in to. No account, no passcode. Back to the <a href="/">store</a>.</p>
+</div>
+<script>
+  (function () {
+    var input = document.getElementById('storeLink');
+    var btn = document.getElementById('copyBtn');
+    var msg = document.getElementById('copied');
+    btn.addEventListener('click', function () {
+      input.select();
+      input.setSelectionRange(0, 999);
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) {}
+      if (!done && navigator.clipboard) {
+        navigator.clipboard.writeText(input.value).then(function () {
+          msg.textContent = 'Copied.';
+        }, function () {
+          msg.textContent = 'Select the link above and copy it.';
+        });
+        return;
+      }
+      msg.textContent = done ? 'Copied.' : 'Select the link above and copy it.';
+    });
+  })();
+</script>
+</body>
+</html>
