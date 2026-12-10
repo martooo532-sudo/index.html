@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desktop shortcuts | Markatooo</title>
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#072227">
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --bg-main: #072227;
+    --bg-card: #0c3138;
+    --accent-gold: #f59e0b;
+    --accent-teal: #2dd4bf;
+    --text: #f1f5f9;
+    --muted: #9fb6bb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 20px 60px;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+    background: radial-gradient(circle at top right, #0e3d46 0%, #072227 55%, #041518 100%);
+    background-attachment: fixed;
+    color: var(--text);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 6px; }
+  .sub { color: var(--muted); font-size: 14px; margin: 0 0 28px; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent-teal); margin: 30px 0 12px; font-weight: 600; }
+  .row {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(12, 49, 56, 0.88);
+    border: 1px solid rgba(45, 212, 191, 0.18);
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .row:hover { border-color: rgba(45, 212, 191, 0.45); }
+  .row img { width: 44px; height: 44px; border-radius: 11px; flex: 0 0 auto; }
+  .row .meta { flex: 1 1 auto; min-width: 0; }
+  .row .name { font-weight: 600; font-size: 15px; }
+  .row .note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .dl {
+    flex: 0 0 auto;
+    background: var(--accent-gold);
+    color: #20160a;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 9px 14px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+  p.tip { color: var(--muted); font-size: 13px; line-height: 1.8; margin-top: 26px; }
+  a { color: var(--accent-teal); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Desktop shortcuts</h1>
+  <p class="sub">Double-click to open in the browser. Pick the file for your laptop.</p>
+
+  <h2>Store</h2>
+  <a class="row" href="Markatooo-Store-Windows.url" download="Markatooo Store.url">
+    <img src="/icon-192.png" alt="">
+    <span class="meta"><span class="name">Windows (.url)</span><span class="note">Opens the Markatooo store</span></span>
+    <span class="dl">Download</span>
+  </a>
+  <a class="row" href="Markatooo-Store-Mac.webloc" download="Markatooo Store.webloc">
+    <img src="/icon-192.png" alt="">
+    <span class="meta"><span class="name">macOS (.webloc)</span><span class="note">Opens the Markatooo store</span></span>
+    <span class="dl">Download</span>
+  </a>
+
+  <h2>Admin panel</h2>
+  <a class="row" href="Markatooo-Panel-Windows.url" download="Markatooo Panel.url">
+    <img src="/admin/icon-192.png" alt="">
+    <span class="meta"><span class="name">Windows (.url)</span><span class="note">Opens the admin panel</span></span>
+    <span class="dl">Download</span>
+  </a>
+  <a class="row" href="Markatooo-Panel-Mac.webloc" download="Markatooo Panel.webloc">
+    <img src="/admin/icon-192.png" alt="">
+    <span class="meta"><span class="name">macOS (.webloc)</span><span class="note">Opens the admin panel</span></span>
+    <span class="dl">Download</span>
+  </a>
+
+  <p class="tip">Windows may show "This file came from another computer" the first time. Choose <strong>Open</strong> and the shortcut works as normal. On macOS, if Safari adds a <strong>.txt</strong> to the end of the file name, rename it back to <strong>.webloc</strong> and it opens with a double-click.</p>
+  <p class="tip">Back to the <a href="/">store</a>.</p>
+</div>
+</body>
+</html>
