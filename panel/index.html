@@ -91,6 +91,23 @@ var $ = function (id) { return document.getElementById(id); };
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 function toast(m) { var t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(function(){ t.classList.remove('on'); }, 2800); }
 
+function readFetch(params) {
+  var q = [];
+  for (var k in params) { q.push(encodeURIComponent(k) + '=' + encodeURIComponent(params[k])); }
+  var ctrl = ('AbortController' in window) ? new AbortController() : null;
+  var to = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+  return fetch(API + '?' + q.join('&') + '&t=' + Date.now(), ctrl ? { signal: ctrl.signal } : {})
+    .then(function (r) {
+      if (!r.ok) throw new Error('تعذر الاتصال بالخادم');
+      return r.text();
+    })
+    .then(function (txt) {
+      txt = String(txt || '').replace(/^\s*[A-Za-z_$][\w$.]*\s*\(/, '').replace(/\)\s*;?\s*$/, '').trim();
+      try { return JSON.parse(txt); } catch (e) { throw new Error('تعذر الاتصال بالخادم'); }
+    })
+    .then(function (v) { clearTimeout(to); return v; }, function (e) { clearTimeout(to); throw e; });
+}
+
 function jsonp(params) {
   return new Promise(function (res, rej) {
     var cb = 'mkcb_' + Math.random().toString(36).slice(2);
@@ -105,6 +122,11 @@ function jsonp(params) {
     document.head.appendChild(s);
     setTimeout(function () { if (!done) { done = true; rej(new Error('انتهت المهلة')); } }, 25000);
   });
+}
+
+async function read(params) {
+  try { return await readFetch(params); }
+  catch (e) { return await jsonp(params); }
 }
 
 var PENDING = {};
@@ -127,7 +149,7 @@ function bridge(fn, payload) {
 }
 
 async function loadData() {
-  var r = await jsonp({ api: 1, fn: 'getAll', pass: PASS });
+  var r = await read({ api: 1, fn: 'getAll', pass: PASS });
   if (!r || !r.ok) throw new Error((r && r.error) || 'تعذر تحميل البيانات');
   ST.data = r.data;
 }
